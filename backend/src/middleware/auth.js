@@ -3,10 +3,10 @@ const { unauthorized, forbidden }     = require('../utils/response');
 const logger                          = require('../utils/logger');
 
 /**
- * Protect middleware — validates JWT and attaches req.user.
+ * Protect middleware — validates JWT from HttpOnly cookie or Authorization Bearer header.
  */
 const protect = (req, res, next) => {
-  const token = extractBearer(req.headers.authorization);
+  const token = req.cookies?.sc_token || extractBearer(req.headers.authorization);
   if (!token) return unauthorized(res, 'No token provided');
 
   try {

@@ -1,7 +1,11 @@
 const jwt = require('jsonwebtoken');
 
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('FATAL SECURITY ERROR: JWT_SECRET must be set in production!');
+}
+
 const ACCESS_SECRET  = process.env.JWT_SECRET          || 'dev_access_secret';
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET  || 'dev_refresh_secret';
+const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET  || (process.env.JWT_SECRET ? process.env.JWT_SECRET + '_rf' : 'dev_refresh_secret');
 const ACCESS_EXP     = process.env.JWT_EXPIRES_IN       || '15m';
 const REFRESH_EXP    = process.env.JWT_REFRESH_EXPIRES_IN || '7d';
 

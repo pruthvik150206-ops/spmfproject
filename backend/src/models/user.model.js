@@ -1,6 +1,6 @@
 const db = require('../config/database');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const logger = require('../utils/logger');
 
 const sqliteDbPath = path.join(__dirname, '../../../database/clinic.db');
@@ -8,8 +8,8 @@ const sqliteDbPath = path.join(__dirname, '../../../database/clinic.db');
 function querySqliteUser(identifier) {
   try {
     const cleanId = String(identifier || '').replace(/'/g, "''");
-    const cmd = `sqlite3 -json "${sqliteDbPath}" "SELECT * FROM users WHERE (email = '${cleanId}' OR username = '${cleanId}') LIMIT 1;"`;
-    const output = execSync(cmd, { encoding: 'utf8', timeout: 3000 });
+    const sql = `SELECT * FROM users WHERE (email = '${cleanId}' OR username = '${cleanId}') LIMIT 1;`;
+    const output = execFileSync('sqlite3', ['-json', sqliteDbPath, sql], { encoding: 'utf8', timeout: 3000 });
     const rows = JSON.parse(output || '[]');
     return rows[0] || null;
   } catch (err) {
@@ -19,8 +19,10 @@ function querySqliteUser(identifier) {
 
 function findSqliteUserById(userId) {
   try {
-    const cmd = `sqlite3 -json "${sqliteDbPath}" "SELECT user_id, username, email, role, is_active, created_at FROM users WHERE user_id = ${parseInt(userId)} LIMIT 1;"`;
-    const output = execSync(cmd, { encoding: 'utf8', timeout: 3000 });
+    const safeId = parseInt(userId, 10);
+    if (isNaN(safeId)) return null;
+    const sql = `SELECT user_id, username, email, role, is_active, created_at FROM users WHERE user_id = ${safeId} LIMIT 1;`;
+    const output = execFileSync('sqlite3', ['-json', sqliteDbPath, sql], { encoding: 'utf8', timeout: 3000 });
     const rows = JSON.parse(output || '[]');
     return rows[0] || null;
   } catch (err) {

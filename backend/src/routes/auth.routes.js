@@ -23,6 +23,6 @@ router.post('/reset-password',  AuthController.resetPassword);
 router.post('/toggle-2fa',     protect, AuthController.toggle2FA);
 router.post('/refresh',         AuthController.refresh);
 router.get('/me',               protect,       AuthController.me);
-router.post('/logout',          protect,       AuthController.logout);
+router.post('/logout',          AuthController.logout);
 
 module.exports = router;

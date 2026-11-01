@@ -1594,7 +1594,7 @@
     // ═══════════════════════════════════════════════════════════
     //  UTILITIES
     // ═══════════════════════════════════════════════════════════
-    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const fmtRs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
     const fmtDT = s => s ? s.slice(0, 16).replace('T', ' ') : '—';
     const fmtD = s => s ? s.slice(0, 10) : '—';
@@ -1632,14 +1632,19 @@
       try {
         const res = await fetch(API_BASE + path, {
           method,
-          headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            ...(token ? { Authorization: `Bearer ${token}` } : {})
+          },
           ...(body ? { body: JSON.stringify(body) } : {})
         });
         const j = await res.json();
         if (!j.success && res.status === 401) { localStorage.removeItem('sc_token'); STATE.user = null; renderPage(); }
         return j;
       } catch (e) {
-        const msg = 'Cannot reach server — make sure server.py is running at localhost:8080';
+        const msg = 'Cannot reach server — make sure server is running';
         return { success: false, error: { message: msg, detail: e.message } };
       }
     }
@@ -1713,7 +1718,12 @@
     ];
 
     function nav(page) { STATE.page = page; renderPage(); loadData().then(renderPage); }
-    function logout() { localStorage.removeItem('sc_token'); STATE.user = null; renderPage(); }
+    async function logout() {
+      try { await api('POST', '/auth/logout'); } catch (e) {}
+      localStorage.removeItem('sc_token');
+      STATE.user = null;
+      renderPage();
+    }
 
     // ═══════════════════════════════════════════════════════════
     //  THEME ENGINE

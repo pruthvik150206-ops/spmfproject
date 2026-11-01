@@ -8,6 +8,34 @@ const logger = require('../utils/logger');
 
 const SALT_ROUNDS = parseInt(process.env.BCRYPT_SALT_ROUNDS || '12');
 
+const isProd = process.env.NODE_ENV === 'production';
+const COOKIE_BASE = {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? 'strict' : 'lax',
+  path: '/',
+};
+
+function setAuthCookies(res, accessToken, refreshToken) {
+  if (accessToken) {
+    res.cookie('sc_token', accessToken, {
+      ...COOKIE_BASE,
+      maxAge: 8 * 60 * 60 * 1000, // 8 hours
+    });
+  }
+  if (refreshToken) {
+    res.cookie('sc_refresh', refreshToken, {
+      ...COOKIE_BASE,
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
+  }
+}
+
+function clearAuthCookies(res) {
+  res.clearCookie('sc_token', COOKIE_BASE);
+  res.clearCookie('sc_refresh', COOKIE_BASE);
+}
+
 const AuthController = {
 
   async register(req, res) {
@@ -24,6 +52,7 @@ const AuthController = {
     const accessToken  = signAccess({ userId: user.user_id, role: user.role, email: user.email });
     const refreshToken = signRefresh({ userId: user.user_id });
 
+    setAuthCookies(res, accessToken, refreshToken);
     logger.info('New user registered', { userId: user.user_id, role });
     return created(res, {
       token: accessToken,
@@ -87,6 +116,8 @@ const AuthController = {
       });
     }
 
+    setAuthCookies(res, accessToken, refreshToken);
+
     return success(res, {
       token: accessToken,
       refreshToken,
@@ -113,6 +144,8 @@ const AuthController = {
 
     const accessToken  = signAccess({ userId: user.user_id, role: user.role, email: user.email });
     const refreshToken = signRefresh({ userId: user.user_id });
+
+    setAuthCookies(res, accessToken, refreshToken);
 
     return success(res, {
       token: accessToken,
@@ -185,7 +218,7 @@ const AuthController = {
   },
 
   async refresh(req, res) {
-    const { refreshToken } = req.body;
+    const refreshToken = req.cookies?.sc_refresh || req.body?.refreshToken;
     if (!refreshToken) return badRequest(res, 'Refresh token required');
 
     const payload = verifyRefresh(refreshToken);
@@ -196,6 +229,8 @@ const AuthController = {
 
     const newAccess  = signAccess({ userId: user.user_id, role: user.role, email: user.email });
     const newRefresh = signRefresh({ userId: user.user_id });
+
+    setAuthCookies(res, newAccess, newRefresh);
     return success(res, { token: newAccess, refreshToken: newRefresh });
   },
 
@@ -206,6 +241,7 @@ const AuthController = {
   },
 
   async logout(req, res) {
+    clearAuthCookies(res);
     return success(res, { message: 'Logged out successfully' });
   },
 };
