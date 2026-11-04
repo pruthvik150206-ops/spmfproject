@@ -9,3 +9,6 @@ __pycache__
 *.db-wal
 *_backup.html
 previews/*.png
+.agents/
+skills-lock.json
+

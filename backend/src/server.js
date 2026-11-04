@@ -23,6 +23,14 @@ const mlRoutes          = require('./routes/ml.routes');
 const app  = express();
 const PORT = process.env.PORT || 5000;
 
+process.on('unhandledRejection', (reason, promise) => {
+  logger.error('Unhandled Rejection at promise:', { reason: reason && reason.message ? reason.message : reason });
+});
+
+process.on('uncaughtException', (err) => {
+  logger.error('Uncaught Exception thrown:', { error: err.message, stack: err.stack });
+});
+
 app.disable('x-powered-by');
 app.use(helmet({
   contentSecurityPolicy: false,
