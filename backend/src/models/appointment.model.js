@@ -142,6 +142,35 @@ const AppointmentModel = {
       }
     } catch (e) {}
 
+    try {
+      const cleanSchAt = String(schAt).replace(/'/g, "''");
+      const cleanSt    = String(st).replace(/'/g, "''");
+      const cleanRsn   = String(rsn).replace(/'/g, "''");
+      const cleanNts   = String(nts).replace(/'/g, "''");
+      const cleanSrc   = String(src).replace(/'/g, "''");
+      const cleanPri   = String(pri).replace(/'/g, "''");
+      const docVal = did ? did : 'NULL';
+
+      execFileSync('sqlite3', [
+        sqliteDbPath,
+        `INSERT INTO appointments (patient_id, doctor_id, scheduled_at, status, reason, notes, booking_source, priority) VALUES (${pid}, ${docVal}, '${cleanSchAt}', '${cleanSt}', '${cleanRsn}', '${cleanNts}', '${cleanSrc}', '${cleanPri}');`
+      ], { timeout: 3000 });
+      sqliteCache.clear();
+
+      const createdSqlite = querySqlite(
+        `SELECT a.*, p.first_name || ' ' || p.last_name AS patient_name,
+                COALESCE(d.first_name || ' ' || d.last_name, 'Unassigned') AS doctor_name
+         FROM appointments a
+         JOIN patients p ON p.patient_id = a.patient_id
+         LEFT JOIN doctors d ON d.doctor_id = a.doctor_id
+         ORDER BY a.appointment_id DESC LIMIT 1;`
+      );
+      if (createdSqlite && createdSqlite[0]) {
+        seedAppointments.unshift(createdSqlite[0]);
+        return createdSqlite[0];
+      }
+    } catch (err) {}
+
     const fallbackA = {
       appointment_id: Math.floor(1000 + Math.random() * 9000),
       patient_id: pid,

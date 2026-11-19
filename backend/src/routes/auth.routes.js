@@ -20,6 +20,7 @@ router.post('/verify-2fa',      AuthController.verify2FA);
 router.post('/forgot-password', AuthController.forgotPassword);
 router.post('/verify-otp',      AuthController.verifyOtp);
 router.post('/reset-password',  AuthController.resetPassword);
+router.post('/change-password', protect, AuthController.changePassword);
 router.post('/toggle-2fa',     protect, AuthController.toggle2FA);
 router.post('/refresh',         AuthController.refresh);
 router.get('/me',               protect,       AuthController.me);

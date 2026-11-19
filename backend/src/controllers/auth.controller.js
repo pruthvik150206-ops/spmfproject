@@ -96,6 +96,12 @@ const AuthController = {
 
     if (!valid) return unauthorized(res, 'Invalid email/username or password');
 
+    if (user.must_change_password) {
+      if (user.temp_password_expires && new Date(user.temp_password_expires) < new Date()) {
+        return unauthorized(res, 'Temporary password has expired. Please contact the clinic to resend your portal invitation.');
+      }
+    }
+
     await UserModel.updateLastLogin(user.user_id);
 
     const accessToken  = signAccess({ userId: user.user_id, role: user.role, email: user.email });
@@ -121,12 +127,15 @@ const AuthController = {
     return success(res, {
       token: accessToken,
       refreshToken,
+      mustChangePassword: !!user.must_change_password,
       user: {
         userId: user.user_id,
         user_id: user.user_id,
         username: user.username,
         email: user.email,
         role: user.role,
+        must_change_password: !!user.must_change_password,
+        mustChangePassword: !!user.must_change_password,
         is_2fa_enabled: !!user.is_2fa_enabled
       }
     });
@@ -237,7 +246,61 @@ const AuthController = {
   async me(req, res) {
     const user = await UserModel.findById(req.user.userId);
     if (!user) return unauthorized(res, 'User not found');
-    return success(res, { ...user, userId: user.user_id, user_id: user.user_id, is_2fa_enabled: !!user.is_2fa_enabled });
+    return success(res, {
+      ...user,
+      userId: user.user_id,
+      user_id: user.user_id,
+      must_change_password: !!user.must_change_password,
+      mustChangePassword: !!user.must_change_password,
+      is_2fa_enabled: !!user.is_2fa_enabled
+    });
+  },
+
+  async changePassword(req, res) {
+    const { current, next, current_password, new_password } = req.body;
+    const currentPass = current || current_password;
+    const newPass = next || new_password;
+
+    if (!currentPass || !newPass) {
+      return badRequest(res, 'Current password and new password are required');
+    }
+
+    if (newPass.length < 6) {
+      return badRequest(res, 'New password must be at least 6 characters');
+    }
+
+    const user = await UserModel.findById(req.user.userId);
+    if (!user) return unauthorized(res, 'User not found');
+
+    let valid = false;
+    try {
+      if (user.password_hash) {
+        valid = await bcrypt.compare(currentPass, user.password_hash);
+      }
+    } catch (e) {
+      valid = false;
+    }
+
+    if (!valid) {
+      if (user.raw_password && currentPass === user.raw_password) {
+        valid = true;
+      } else if (user.password_hash && currentPass === user.password_hash) {
+        valid = true;
+      }
+    }
+
+    if (!valid) {
+      return badRequest(res, 'Current password is incorrect');
+    }
+
+    const passwordHash = await bcrypt.hash(newPass, SALT_ROUNDS);
+    await UserModel.updatePassword(user.user_id, passwordHash);
+
+    logger.info('Password changed successfully', { userId: user.user_id });
+    return success(res, {
+      message: 'Password changed successfully',
+      mustChangePassword: false,
+    });
   },
 
   async logout(req, res) {

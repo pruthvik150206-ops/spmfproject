@@ -18,6 +18,7 @@ router.get('/',    PatientController.list);
 router.post('/',   restrictTo('admin','receptionist'), createRules, validate, PatientController.create);
 
 router.get('/:id',              ownOrPrivileged, PatientController.getOne);
+router.post('/:id/invite',        restrictTo('admin','receptionist'), PatientController.invite);
 router.put('/:id',              restrictTo('admin','receptionist','doctor'), PatientController.update);
 router.patch('/:id',            restrictTo('admin','receptionist','doctor'), PatientController.update);
 router.delete('/:id',           restrictTo('admin'), PatientController.remove);

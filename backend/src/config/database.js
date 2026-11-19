@@ -83,8 +83,11 @@ const testConnection = async () => {
       ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMP;
       ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_purpose VARCHAR(30);
       ALTER TABLE users ADD COLUMN IF NOT EXISTS is_2fa_enabled BOOLEAN DEFAULT FALSE;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change_password BOOLEAN DEFAULT FALSE;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS temp_password_expires TIMESTAMPTZ;
       ALTER TABLE appointments ADD COLUMN IF NOT EXISTS booking_source VARCHAR(50) DEFAULT 'Call Booking';
       ALTER TABLE appointments ADD COLUMN IF NOT EXISTS priority VARCHAR(30) DEFAULT 'normal';
+      ALTER TABLE patients ADD COLUMN IF NOT EXISTS portal_invited_at TIMESTAMPTZ;
     `);
   } catch (err) {
     lastPgFailureTimestamp = Date.now();

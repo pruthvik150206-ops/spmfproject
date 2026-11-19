@@ -2,6 +2,7 @@ const PatientModel = require('../models/patient.model');
 const UserModel    = require('../models/user.model');
 const { withTransaction } = require('../config/database');
 const bcrypt  = require('bcryptjs');
+const { inviteToPortal } = require('../services/patientAccess');
 const { success, created, notFound, badRequest, conflict, paginate } = require('../utils/response');
 const logger  = require('../utils/logger');
 
@@ -75,6 +76,25 @@ const PatientController = {
     if (!patient) return notFound(res, 'Patient');
     const appts = await PatientModel.getAppointments(req.params.id);
     return success(res, appts);
+  },
+
+  async invite(req, res) {
+    const existing = await PatientModel.findById(req.params.id);
+    if (!existing) return notFound(res, 'Patient');
+
+    const result = await inviteToPortal(req.params.id, { force: true });
+    if (!result.sent) {
+      if (result.reason === 'no-email') {
+        return badRequest(res, 'Patient does not have a valid email address. Please update their email first.');
+      }
+      return badRequest(res, `Failed to send invite: ${result.reason}`);
+    }
+
+    return success(res, {
+      message: 'Portal invitation sent successfully.',
+      provider: result.provider,
+      ...(result.provider === 'local_trial' ? { tempPassword: result.tempPassword } : {})
+    });
   },
 };
 

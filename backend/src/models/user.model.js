@@ -21,7 +21,7 @@ function findSqliteUserById(userId) {
   try {
     const safeId = parseInt(userId, 10);
     if (isNaN(safeId)) return null;
-    const sql = `SELECT user_id, username, email, role, is_active, created_at FROM users WHERE user_id = ${safeId} LIMIT 1;`;
+    const sql = `SELECT user_id, username, email, password_hash, role, is_active, must_change_password, temp_password_expires, created_at FROM users WHERE user_id = ${safeId} LIMIT 1;`;
     const output = execFileSync('sqlite3', ['-json', sqliteDbPath, sql], { encoding: 'utf8', timeout: 3000 });
     const rows = JSON.parse(output || '[]');
     return rows[0] || null;
@@ -83,7 +83,7 @@ const UserModel = {
     if (seed) return seed;
 
     try {
-      const res = await db.query('SELECT user_id, username, email, role, is_active, created_at FROM users WHERE user_id = $1', [userId]).catch(() => null);
+      const res = await db.query('SELECT user_id, username, email, password_hash, role, is_active, must_change_password, temp_password_expires, created_at FROM users WHERE user_id = $1', [userId]).catch(() => null);
       if (res && res.rows && res.rows[0]) return res.rows[0];
     } catch (e) {}
 
@@ -109,7 +109,27 @@ const UserModel = {
   async saveOtp({ userId, otpCode, purpose }) {},
   async verifyOtp({ email, otpCode }) { return this.findByEmail(email); },
   async clearOtp(userId) {},
-  async updatePassword(userId, passwordHash) {},
+  async updatePassword(userId, passwordHash) {
+    const safeId = parseInt(userId, 10);
+    const cleanHash = String(passwordHash).replace(/'/g, "''");
+    try {
+      await db.query(
+        'UPDATE users SET password_hash = $1, must_change_password = FALSE, temp_password_expires = NULL WHERE user_id = $2',
+        [passwordHash, safeId]
+      ).catch(() => null);
+    } catch (e) {}
+
+    try {
+      execFileSync('sqlite3', [sqliteDbPath, `UPDATE users SET password_hash = '${cleanHash}', must_change_password = 0, temp_password_expires = NULL WHERE user_id = ${safeId};`], { timeout: 3000 });
+    } catch (e) {}
+
+    const seed = seedUsers.find(u => u.user_id === safeId);
+    if (seed) {
+      seed.password_hash = passwordHash;
+      seed.must_change_password = 0;
+      seed.temp_password_expires = null;
+    }
+  },
   async toggle2FA(userId, enabled) { return { user_id: userId, is_2fa_enabled: enabled }; }
 };
 

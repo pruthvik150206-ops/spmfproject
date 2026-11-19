@@ -3,6 +3,7 @@ const PatientModel     = require('../models/patient.model');
 const DoctorModel      = require('../models/doctor.model');
 const db               = require('../config/database');
 const mlService        = require('../services/mlService');
+const { inviteToPortal } = require('../services/patientAccess');
 const { success, created, notFound, badRequest, conflict, paginate } = require('../utils/response');
 const logger = require('../utils/logger');
 
@@ -127,7 +128,18 @@ const AppointmentController = {
     }
 
     const updated = await AppointmentModel.update(req.params.id, req.body);
-    return success(res, updated);
+
+    // If appointment status changed to 'confirmed', invite patient to portal
+    let portalInvite = null;
+    if (req.body.status === 'confirmed' && existing.status !== 'confirmed') {
+      try {
+        portalInvite = await inviteToPortal(existing.patient_id);
+      } catch (err) {
+        logger.error('Portal invitation on confirmation failed', { error: err.message, patient_id: existing.patient_id });
+      }
+    }
+
+    return success(res, { ...updated, portalInvite });
   },
 
   async cancel(req, res) {

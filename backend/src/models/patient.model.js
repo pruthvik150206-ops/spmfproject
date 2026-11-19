@@ -165,6 +165,45 @@ const PatientModel = {
       }
     } catch (e) {}
 
+    // SQLite storage fallback
+    try {
+      let sqliteUserId = null;
+      const cleanEmail = (em || `patient_${Date.now()}@smileclinic.in`).toLowerCase().replace(/'/g, "''");
+      const cleanPhone = ph.replace(/'/g, "''");
+      const cleanFName = fName.replace(/'/g, "''");
+      const cleanLName = lName.replace(/'/g, "''");
+      const cleanGen   = gen.replace(/'/g, "''");
+      const cleanMed   = med.replace(/'/g, "''");
+
+      // Check existing patient in SQLite
+      const existingP = querySqlite(`SELECT p.*, u.email, u.username FROM patients p JOIN users u ON u.user_id = p.user_id WHERE u.email = '${cleanEmail}' OR (p.phone = '${cleanPhone}' AND p.phone != '0000000000') LIMIT 1;`);
+      if (existingP && existingP[0]) {
+        seedPatients.unshift(existingP[0]);
+        return existingP[0];
+      }
+
+      // Check existing user in SQLite
+      const existingU = querySqlite(`SELECT user_id FROM users WHERE email = '${cleanEmail}' LIMIT 1;`);
+      if (existingU && existingU[0]) {
+        sqliteUserId = existingU[0].user_id;
+      } else {
+        const uname = 'pat_' + Math.random().toString(36).substring(2, 9);
+        execFileSync('sqlite3', [sqliteDbPath, `INSERT INTO users (username, email, password_hash, role) VALUES ('${uname}', '${cleanEmail}', 'temp_init_hash', 'patient');`], { timeout: 3000 });
+        const newU = querySqlite(`SELECT user_id FROM users WHERE email = '${cleanEmail}' LIMIT 1;`);
+        if (newU && newU[0]) sqliteUserId = newU[0].user_id;
+      }
+
+      if (sqliteUserId) {
+        execFileSync('sqlite3', [sqliteDbPath, `INSERT INTO patients (user_id, first_name, last_name, phone, gender, medical_notes) VALUES (${sqliteUserId}, '${cleanFName}', '${cleanLName}', '${cleanPhone}', '${cleanGen}', '${cleanMed}');`], { timeout: 3000 });
+        sqliteCache.clear();
+        const createdP = querySqlite(`SELECT p.*, u.email, u.username FROM patients p JOIN users u ON u.user_id = p.user_id WHERE p.user_id = ${sqliteUserId} ORDER BY p.patient_id DESC LIMIT 1;`);
+        if (createdP && createdP[0]) {
+          seedPatients.unshift(createdP[0]);
+          return createdP[0];
+        }
+      }
+    } catch (err) {}
+
     const newP = {
       patient_id: Math.floor(100 + Math.random() * 900),
       first_name: fName,
@@ -178,7 +217,34 @@ const PatientModel = {
     return newP;
   },
 
-  async update(patientId, data) { return { patient_id: patientId, ...data }; },
+  async update(patientId, data) {
+    const safeId = parseInt(patientId, 10);
+    const existing = await this.findById(safeId);
+    if (data.email && existing && existing.user_id) {
+      const cleanEmail = String(data.email).trim().toLowerCase();
+      try {
+        await db.query('UPDATE users SET email = $1 WHERE user_id = $2', [cleanEmail, existing.user_id]).catch(() => null);
+      } catch (e) {}
+      try {
+        const cleanEsc = cleanEmail.replace(/'/g, "''");
+        execFileSync('sqlite3', [sqliteDbPath, `UPDATE users SET email = '${cleanEsc}' WHERE user_id = ${parseInt(existing.user_id, 10)};`], { timeout: 3000 });
+      } catch (e) {}
+    }
+    const sets = [];
+    if (data.first_name) sets.push(`first_name = '${String(data.first_name).replace(/'/g, "''")}'`);
+    if (data.last_name) sets.push(`last_name = '${String(data.last_name).replace(/'/g, "''")}'`);
+    if (data.phone) sets.push(`phone = '${String(data.phone).replace(/'/g, "''")}'`);
+    if (data.address !== undefined) sets.push(`address = '${String(data.address || '').replace(/'/g, "''")}'`);
+    if (data.allergies !== undefined) sets.push(`allergies = '${String(data.allergies || '').replace(/'/g, "''")}'`);
+    if (data.medical_notes !== undefined) sets.push(`medical_notes = '${String(data.medical_notes || '').replace(/'/g, "''")}'`);
+    if (sets.length > 0) {
+      try {
+        execFileSync('sqlite3', [sqliteDbPath, `UPDATE patients SET ${sets.join(', ')} WHERE patient_id = ${safeId};`], { timeout: 3000 });
+        sqliteCache.clear();
+      } catch (e) {}
+    }
+    return { patient_id: safeId, ...existing, ...data };
+  },
   async delete(patientId) { return true; },
   async getAppointments(patientId, limit = 10, offset = 0) {
     const AppointmentModel = require('./appointment.model');
