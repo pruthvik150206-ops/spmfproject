@@ -503,7 +503,7 @@ body::after{
 .team-header{margin-bottom:64px}
 .team-header .s-label{color:var(--c-accent-lt)}
 .team-header .s-h{font-weight:600!important;letter-spacing:-0.02em;color:var(--c-pcln)}
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .team-card{
   background:rgba(255,255,255,.07);
   border:1px solid rgba(255,255,255,.1);
@@ -524,7 +524,7 @@ body::after{
 .team-name{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--c-pcln);margin-bottom:4px}
 .team-role{font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--c-accent-lt);margin-bottom:12px;text-transform:uppercase}
 .team-note{font-size:.82rem;color:rgba(255,255,255,.78);line-height:1.65;font-weight:400}
-@media(max-width:768px){
+@media(max-width:960px){
   .team-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:480px){
@@ -913,6 +913,209 @@ body::after{
 
 
 
+
+
+
+
+/* ─── IN-MODAL 3D SWIPE VISITING CARD ──────────────────────────── */
+.t-modal { max-width: 820px; }
+.modal-vcard-wrap {
+  margin: 16px 0 22px;
+  padding: 16px;
+  background: rgba(8, 126, 132, 0.05);
+  border: 1px solid rgba(8, 126, 132, 0.14);
+  border-radius: 8px;
+}
+.modal-vcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mv-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--c-primary-dk);
+  text-transform: uppercase;
+}
+.mv-swipe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--c-soft);
+  font-weight: 500;
+}
+
+/* 3D Card Stage */
+.m-card-stage {
+  perspective: 1200px;
+  width: 100%;
+  height: 220px;
+  position: relative;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.m-card-stage:active {
+  cursor: grabbing;
+}
+.m-card-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(10, 37, 40, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.m-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Front Face */
+.m-card-front {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.m-card-logo {
+  max-width: 200px;
+  margin-bottom: 8px;
+}
+.m-card-logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.m-card-motto {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #06AFB6;
+  letter-spacing: 0.03em;
+  position: relative;
+  padding-top: 8px;
+  display: inline-block;
+}
+.m-card-motto::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 1.5px;
+  background: #06AFB6;
+}
+.m-card-flip-pill {
+  position: absolute;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #087E84;
+  background: #EAF6F7;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Back Face */
+.m-card-back {
+  background: linear-gradient(135deg, #057E84 0%, #06AFB6 100%);
+  color: #FFFFFF;
+  padding: 16px 20px 12px;
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.m-doc-name {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+.m-doc-role {
+  font-size: 11px;
+  color: #D6F5F7;
+  font-weight: 500;
+}
+.m-card-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 6px 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.m-card-contact-line {
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 3px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.m-card-contact-line:hover { text-decoration: underline; color: #D6F5F7; }
+.m-reg-line { font-size: 9.5px; color: rgba(255, 255, 255, 0.7); }
+.m-card-address { color: rgba(255, 255, 255, 0.9); font-size: 10px; line-height: 1.35; }
+.m-card-address strong { display: block; color: #FFFFFF; font-size: 10.5px; margin-bottom: 2px; }
+
+/* Card Actions */
+.m-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 6px;
+  gap: 6px;
+}
+.m-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  color: #087E84;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.m-action-btn:hover { background: #D6F5F7; color: #054D51; }
+.m-action-flip {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.m-action-flip:hover { background: #FFFFFF; color: #087E84; }
+
+@media(max-width: 720px) {
+  .m-card-stage { height: 235px; }
+  .m-card-info-grid { grid-template-columns: 1fr; gap: 6px; font-size: 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -973,6 +1176,72 @@ body::after{
       <div class="t-modal-qual" id="tModalQual"></div>
       <div class="t-modal-bio" id="tModalBio"></div>
       <div class="t-modal-avail"><span class="t-avail-dot"></span><span id="tModalAvail"></span></div>
+
+      <!-- ─── IN-MODAL 3D SWIPE VISITING CARD (Right after description) ─── -->
+      <div class="modal-vcard-wrap">
+        <div class="modal-vcard-head">
+          <div class="mv-tag">OFFICIAL VISITING CARD</div>
+          <div class="mv-swipe-hint">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8L22 12L18 16"/><path d="M6 8L2 12L6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <span>Swipe / drag with trackpad or mouse to flip</span>
+          </div>
+        </div>
+
+        <div class="m-card-stage" id="mCardStage">
+          <div class="m-card-3d" id="modalCard3D">
+            <!-- Front Face: Minimalist White Cardstock (Page 1 of PDF) -->
+            <div class="m-card-face m-card-front">
+              <div class="m-card-logo">
+                <img src="/assets/trident-new-logo.png" alt="Trident Dental and ENT Clinic" onerror="this.src='/assets/trident-logo.png';" />
+              </div>
+              <div class="m-card-motto">Care for your smile and senses</div>
+              <div class="m-card-flip-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                <span>Drag or swipe to flip</span>
+              </div>
+            </div>
+
+            <!-- Back Face: Authentic Trident Teal (Page 2 of PDF) -->
+            <div class="m-card-face m-card-back">
+              <div>
+                <div class="m-doc-name" id="vcDocName">Dr Thejaswini B L</div>
+                <div class="m-doc-role" id="vcDocRole">MDS (Oral &amp; Maxillofacial Surgery)</div>
+              </div>
+
+              <div class="m-card-info-grid">
+                <div>
+                  <a id="vcDocPhoneLink" href="tel:+9190368686962" class="m-card-contact-line">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span id="vcDocPhone">+91 90368 686962</span>
+                  </a>
+                  <a id="vcDocEmailLink" href="mailto:theju.tsr@gmail.com" class="m-card-contact-line">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span id="vcDocEmail">theju.tsr@gmail.com</span>
+                  </a>
+                  <div class="m-reg-line" id="vcDocReg">Reg. no. [number]</div>
+                </div>
+
+                <div class="m-card-address">
+                  <strong>Trident Dental and ENT Clinic</strong>
+                  <span id="vcDocAddr">No. 23/B, 1st Floor, Next to Vidyavardhaka School, 1st 'N' Block, Rajajinagar, Bangalore – 560010.</span>
+                </div>
+              </div>
+
+              <!-- Quick action footer on card -->
+              <div class="m-card-actions">
+                <button type="button" class="m-action-btn" onclick="saveActiveDoctorVCard(event)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <span>Save Contact (.vcf)</span>
+                </button>
+                <button type="button" class="m-action-btn m-action-flip" onclick="triggerFlipCard(event)">
+                  <span>Flip &circlearrowleft;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <button class="t-modal-book" onclick="closeTeamModal();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
         Book with this specialist
       </button>
@@ -1345,7 +1614,18 @@ body::after{
       </h2>
     </div>
     <div class="team-grid">
-      <div class="team-card" data-r="up" data-team="priya" tabindex="0" role="button" aria-label="View Dr. Priya Sharma profile">
+      <div class="team-card" data-r="up" data-team="thejaswini" tabindex="0" role="button" aria-label="View Dr. Thejaswini B L profile">
+        <div class="team-img">
+          <img src="/assets/doctor_priya.jpg" alt="Dr Thejaswini B L — Oral & Maxillofacial Surgery" loading="lazy" style="filter:saturate(0.95);"/>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr Thejaswini B L</div>
+          <div class="team-role">Oral & Maxillofacial Surgery</div>
+          <p class="team-note">MDS (Oral & Maxillofacial Surgery) &mdash; specialist surgical extractions, dental implants, and jaw restorations. Click to view profile &amp; visiting card.</p>
+        </div>
+      </div>
+
+      <div class="team-card" data-r="up" data-rd="1" data-team="priya" tabindex="0" role="button" aria-label="View Dr. Priya Sharma profile">
         <div class="team-img">
           <img src="/assets/doctor_priya.jpg"
                alt="Dr. Priya Sharma — General & Restorative Dentistry specialist" loading="lazy"/>
@@ -1844,8 +2124,23 @@ const SERVICE_DATA = {
 
 /* ═══ TEAM DATA ══════════════════════════════════════════════════ */
 const TEAM_DATA = {
+  thejaswini: {
+    name: 'Dr Thejaswini B L',
+    role: 'Oral & Maxillofacial Surgery',
+    quals: ['BDS', 'MDS (Oral & Maxillofacial Surgery)'],
+    bio: 'Dr Thejaswini B L is an Oral & Maxillofacial Surgeon specializing in minor oral surgical procedures, impacted wisdom extractions, jaw reconstructions, and implantology. She is committed to clinical precision and gentle surgical recovery.',
+    avail: 'Accepting patients — Mon to Sat',
+    img: '/assets/doctor_priya.jpg',
+    phone: '+91 90368 686962',
+    email: 'theju.tsr@gmail.com',
+    regNo: 'Reg. no. [number]',
+    address: 'No. 23/B, 1st Floor, Next to Vidyavardhaka School, 1st \'N\' Block, Rajajinagar, Bangalore – 560010.'
+  },
   priya: {
     name: 'Dr. Priya Sharma',
+    phone: '+91 80 2553 1000',
+    email: 'care@tridentclinic.in',
+    address: '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010',
     role: 'General & Restorative Dentistry',
     quals: ['BDS', 'MDS', '8 Years Practice'],
     bio: 'Dr. Priya Sharma leads restorative and preventive dental care at Trident Clinic. Known for her calm, communicative approach, she specializes in doing precisely what is necessary for long-term oral health without unnecessary procedures.\n\nShe holds a BDS and MDS, and actively contributes to continuing dental education in minimally invasive adhesive dentistry.',
@@ -1854,6 +2149,9 @@ const TEAM_DATA = {
   },
   arjun: {
     name: 'Dr. Arjun Nair',
+    phone: '+91 80 2553 1000',
+    email: 'care@tridentclinic.in',
+    address: '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010',
     role: 'Orthodontics',
     quals: ['BDS', 'MDS Orthodontics', '10 Years Practice'],
     bio: 'Dr. Arjun Nair is a specialist orthodontist with ten years of clinical practice in fixed appliances and modern clear aligner therapy. He treats adolescents and adults with an emphasis on long-term facial aesthetics and post-treatment stability.\n\nHe works closely with patients to ensure that treatment timelines and retention protocols are transparent from the first consultation.',
@@ -1862,6 +2160,9 @@ const TEAM_DATA = {
   },
   ent: {
     name: 'Dr. Rajesh Kulkarni',
+    phone: '+91 80 2553 1000',
+    email: 'care@tridentclinic.in',
+    address: '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010',
     role: 'Ear, Nose & Throat Surgery',
     quals: ['MBBS', 'MS (ENT)', '12 Years Practice'],
     bio: 'Dr. Rajesh Kulkarni brings twelve years of dedicated surgical and diagnostic expertise across otology, rhinology, and laryngology. He specializes in advanced endoscopic sinus surgery (FESS), micro-ear surgery, and pediatric airway care.\n\nHis clinical philosophy prioritizes thorough endoscopic diagnostics before recommending procedural or surgical treatments.',
@@ -1910,6 +2211,9 @@ function openTeamModal(key) {
     : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:2rem;color:var(--c-primary)">ENT</div>`;
   document.getElementById('tBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
+  if (typeof populateDoctorVisitingCard === 'function') {
+    populateDoctorVisitingCard(key);
+  }
 }
 function closeTeamModal() {
   document.getElementById('tBackdrop').classList.remove('open');
@@ -2033,6 +2337,157 @@ document.querySelectorAll('[data-team]').forEach(el => {
   el.addEventListener('click', () => openTeamModal(el.dataset.team));
   el.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); openTeamModal(el.dataset.team); }});
 });
+
+
+
+
+
+/* ─── IN-MODAL 3D CARD SWIPE ENGINE (Trackpad & Mouse Gesture) ─── */
+let activeDoctorKey = 'thejaswini';
+let mCardFlipped = false;
+let mIsDragging = false;
+let mStartX = 0;
+let mCurrentX = 0;
+
+function populateDoctorVisitingCard(key) {
+  activeDoctorKey = key;
+  mCardFlipped = false;
+  const card = document.getElementById('modalCard3D');
+  if (card) {
+    card.style.transition = 'none';
+    card.style.transform = 'perspective(1200px) rotateY(0deg)';
+  }
+
+  const d = TEAM_DATA[key] || TEAM_DATA['thejaswini'];
+  document.getElementById('vcDocName').textContent = d.name;
+  document.getElementById('vcDocRole').textContent = d.role;
+  document.getElementById('vcDocPhone').textContent = d.phone || '+91 80 2553 1000';
+  document.getElementById('vcDocPhoneLink').href = 'tel:' + (d.phone || '+918025531000').replace(/\s+/g, '');
+  document.getElementById('vcDocEmail').textContent = d.email || 'care@tridentclinic.in';
+  document.getElementById('vcDocEmailLink').href = 'mailto:' + (d.email || 'care@tridentclinic.in');
+  document.getElementById('vcDocReg').textContent = d.regNo || 'Reg. Specialist';
+  document.getElementById('vcDocAddr').textContent = d.address || 'Trident Dental and ENT Clinic, Rajajinagar, Bangalore – 560010.';
+}
+
+function triggerFlipCard(e) {
+  if (e) e.stopPropagation();
+  mCardFlipped = !mCardFlipped;
+  const card = document.getElementById('modalCard3D');
+  if (card) {
+    card.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+    card.style.transform = `perspective(1200px) rotateY(${mCardFlipped ? 180 : 0}deg)`;
+  }
+}
+
+// Setup Swipe Engine for Mouse & Trackpad
+(function initModalCardSwipe() {
+  const stage = document.getElementById('mCardStage');
+  const card = document.getElementById('modalCard3D');
+  if (!stage || !card) return;
+
+  // 1. Mouse / Pointer Drag Swipe
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a')) return; // don't drag when clicking buttons
+    mIsDragging = true;
+    mStartX = e.clientX;
+    mCurrentX = e.clientX;
+    card.style.transition = 'none'; // immediate 1:1 response
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', e => {
+    if (!mIsDragging) return;
+    mCurrentX = e.clientX;
+    const deltaX = mCurrentX - mStartX;
+    const baseAngle = mCardFlipped ? 180 : 0;
+    // 1px drag = ~0.65 degrees rotation
+    const rot = baseAngle + (deltaX * 0.65);
+    card.style.transform = `perspective(1200px) rotateY(${rot}deg)`;
+  });
+
+  const endDrag = e => {
+    if (!mIsDragging) return;
+    mIsDragging = false;
+    try { stage.releasePointerCapture(e.pointerId); } catch(err){}
+    const deltaX = mCurrentX - mStartX;
+    card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+
+    // If dragged horizontally past 35px, flip the card
+    if (Math.abs(deltaX) > 35) {
+      mCardFlipped = !mCardFlipped;
+    }
+    card.style.transform = `perspective(1200px) rotateY(${mCardFlipped ? 180 : 0}deg)`;
+  };
+
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  // 2. Trackpad Two-Finger Horizontal Swipe (Wheel Event)
+  let wheelTimer = null;
+  let accumX = 0;
+  stage.addEventListener('wheel', e => {
+    // Only capture when horizontal swipe is dominant
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      accumX += e.deltaX;
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => {
+        if (Math.abs(accumX) > 25) {
+          mCardFlipped = accumX > 0;
+          card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+          card.style.transform = `perspective(1200px) rotateY(${mCardFlipped ? 180 : 0}deg)`;
+        }
+        accumX = 0;
+      }, 40);
+    }
+  }, { passive: false });
+
+  // 3. Fallback tap / click to flip
+  stage.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    if (Math.abs(mCurrentX - mStartX) < 6) {
+      triggerFlipCard(e);
+    }
+  });
+})();
+
+
+
+function saveActiveDoctorVCard(e) {
+  if (e) e.stopPropagation();
+  const d = TEAM_DATA[activeDoctorKey] || TEAM_DATA['thejaswini'];
+  const phone = (d.phone || '+91 80 2553 1000').replace(/\s+/g, '');
+  const email = d.email || 'care@tridentclinic.in';
+  const name = d.name;
+  const role = d.role;
+  const addr = d.address || '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010';
+
+  const vcf = `BEGIN:VCARD
+VERSION:3.0
+N:;${name};;;
+FN:${name}
+ORG:Trident Dental and ENT Clinic
+TITLE:${role}
+TEL;TYPE=CELL,VOICE:${phone}
+EMAIL;TYPE=WORK:${email}
+ADR;TYPE=WORK:;;${addr};Bangalore;Karnataka;560010;India
+NOTE:Trident Dental and ENT Clinic Specialist
+URL:https://trident-clinic-theta.vercel.app
+END:VCARD`;
+
+  const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name.replace(/[^a-zA-Z0-9]/g, '_') + '_Trident.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  if (typeof showToast === 'function') {
+    showToast(`${name}'s visiting contact saved!`);
+  }
+}
 
 </script>
 
