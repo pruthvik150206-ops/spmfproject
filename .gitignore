@@ -1,14 +1,57 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Environment & Secrets
 .env
+.env.*
+!.env.example
 backend/.env
-__pycache__
-*.pyc
-.DS_Store
+backend/.env.*
+!backend/.env.example
+*.env
+
+# Databases & SQLite
 *.db
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite3
+database/*.db
+db/*.db
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Logs & Debugging
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+backend/logs/
+
+# OS & Editor artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+
+# Deployment & Platform artifacts
+.vercel/
+
+# Agent & Preview artifacts
 *_backup.html
 previews/*.png
 .agents/
 skills-lock.json
-
