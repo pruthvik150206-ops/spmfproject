@@ -3,8 +3,9 @@ const logger   = require('../utils/logger');
 
 const isSslEnabled = process.env.DB_SSL === 'true' || (process.env.DB_HOST && process.env.DB_HOST.includes('supabase'));
 
-const defaultDbUrl = 'postgresql://postgres.iyqkzdhhkkmhrebsfril:9a4d49f1g12h78@aws-1-ap-south-1.pooler.supabase.com:6543/postgres';
-const databaseUrl = process.env.DATABASE_URL || (process.env.DB_HOST ? null : defaultDbUrl);
+// Connection details come from the environment only (backend/.env locally, project settings on Vercel).
+// Never put credentials in this file.
+const databaseUrl = process.env.DATABASE_URL || null;
 
 const poolConfig = databaseUrl
   ? {
