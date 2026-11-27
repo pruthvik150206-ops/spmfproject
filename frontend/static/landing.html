@@ -162,6 +162,7 @@ body::after{
   transition:color .2s,padding-left .2s;
 }
 .mob-menu a:hover{color:var(--c-accent-lt);padding-left:8px}
+.mob-menu a.mob-book:hover{color:var(--c-primary-dk);padding-left:28px}
 .mob-book{
   margin-top:32px;display:inline-flex;align-items:center;gap:8px;
   background:#FFFFFF;color:var(--c-primary-dk);padding:14px 28px;font-size:.9rem;font-weight:600;
@@ -295,7 +296,7 @@ body::after{
 }
 .hero-card:hover{background:rgba(255,255,255,.14)}
 .hero-card:hover::before{transform:scaleY(1)}
-.hc-label{font-size:.68rem;font-weight:600;letter-spacing:.1em;color:var(--c-accent-lt);margin-bottom:8px;text-transform:uppercase}
+.hc-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--c-accent-lt);margin-bottom:8px;text-transform:uppercase}
 .hc-title{font-family:var(--serif);font-size:1.35rem;font-weight:400;color:var(--c-pcln);margin-bottom:6px}
 .hc-text{font-size:.82rem;color:rgba(255,255,255,.78);font-weight:400;line-height:1.6}
 
@@ -484,7 +485,7 @@ body::after{
 }
 .bento-feature .bc-icon{color:var(--c-accent-lt)}
 .bento-cell:hover .bc-icon{transform:scale(1.08)}
-.bc-cat{font-size:.65rem;font-weight:600;letter-spacing:.12em;color:var(--c-primary-dk);margin-bottom:6px;text-transform:uppercase}
+.bc-cat{font-size:.72rem;font-weight:600;letter-spacing:.12em;color:var(--c-primary-dk);margin-bottom:6px;text-transform:uppercase}
 .bc-name{font-family:var(--serif);font-size:1.15rem;font-weight:400;color:var(--c-ink);margin-bottom:6px}
 .bc-desc{font-size:.82rem;color:var(--c-soft);line-height:1.65;font-weight:400}
 
@@ -545,7 +546,7 @@ body::after{
   padding:18px 24px;
 }
 .v-tag-n{font-family:var(--serif);font-size:2rem;font-weight:400;line-height:1}
-.v-tag-l{font-size:.68rem;letter-spacing:.08em;opacity:.85;margin-top:4px;text-transform:uppercase}
+.v-tag-l{font-size:.75rem;letter-spacing:.08em;opacity:.85;margin-top:4px;text-transform:uppercase}
 .visit-steps{display:flex;flex-direction:column;gap:0;margin-top:44px}
 .v-step{
   display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start;
@@ -592,7 +593,7 @@ body::after{
   padding:18px 0;border-top:1px solid var(--c-mist);
 }
 .c-item:last-child{border-bottom:1px solid var(--c-mist)}
-.c-lbl{font-size:.68rem;font-weight:600;letter-spacing:.1em;color:var(--c-soft);padding-top:3px;text-transform:uppercase}
+.c-lbl{font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--c-soft);padding-top:3px;text-transform:uppercase}
 .c-val{font-size:.9rem;color:var(--c-ink);line-height:1.65;font-weight:400}
 .c-val a{color:var(--c-primary-dd);border-bottom:1px solid transparent;transition:border-color .2s}
 .c-val a:hover{border-color:var(--c-primary-dd)}
@@ -610,7 +611,7 @@ body::after{
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .f-group.full{grid-column:1/-1}
-.f-group label{font-size:.68rem;font-weight:600;letter-spacing:.1em;color:var(--c-accent-lt);text-transform:uppercase}
+.f-group label{font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--c-accent-lt);text-transform:uppercase}
 .f-group input,
 .f-group select,
 .f-group textarea{
@@ -619,13 +620,13 @@ body::after{
   padding:12px 15px;transition:border-color .25s,background .25s;
   appearance:none;-webkit-appearance:none;border-radius:2px;
 }
-.f-group input::placeholder,.f-group textarea::placeholder{color:rgba(255,255,255,.4)}
+.f-group input::placeholder,.f-group textarea::placeholder{color:rgba(255,255,255,.72)}
 .f-group input:focus,.f-group select:focus,.f-group textarea:focus{
   outline:none;border-color:var(--c-accent-lt);background:rgba(255,255,255,.14)
 }
 .f-group select option{background:var(--c-primary-dd);color:var(--c-pcln)}
 .f-group textarea{resize:vertical;min-height:88px}
-.f-note{font-size:.72rem;color:rgba(255,255,255,.6);margin:10px 0 18px;line-height:1.6}
+.f-note{font-size:.8rem;color:rgba(255,255,255,.6);margin:10px 0 18px;line-height:1.6}
 .f-submit{
   width:100%;padding:14px;background:#FFFFFF;color:var(--c-primary-dk);
   font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.04em;
@@ -660,13 +661,13 @@ body::after{
   color:rgba(255,255,255,.7);margin-bottom:24px;line-height:1.6;max-width:280px
 }
 .f-contact{font-size:.82rem;color:rgba(255,255,255,.7);font-weight:400;line-height:1.9}
-.f-contact a{color:var(--c-accent-lt);transition:color .2s}
+.f-contact a{color:#FFFFFF;transition:color .2s}
 .f-contact a:hover{color:var(--c-pcln)}
-.f-dir-link{color:var(--c-accent-lt);font-weight:500;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:5px;margin:3px 0 5px;transition:all .2s ease}
+.f-dir-link{color:#FFFFFF;font-weight:500;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:5px;margin:3px 0 5px;transition:all .2s ease}
 .f-dir-link:hover{color:#fff;text-decoration-color:#fff}
 .f-dir-link svg{transition:transform .2s ease}
 .f-dir-link:hover svg{transform:translateX(3px)}
-.f-col-t{font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--c-accent-lt);margin-bottom:18px;text-transform:uppercase}
+.f-col-t{font-size:.75rem;font-weight:600;letter-spacing:.12em;color:#FFFFFF;margin-bottom:18px;text-transform:uppercase}
 .f-links{list-style:none;display:flex;flex-direction:column;gap:11px}
 .f-links a{font-size:.82rem;color:rgba(255,255,255,.65);transition:color .2s;font-weight:400}
 .f-links a:hover{color:var(--c-pcln)}
@@ -713,7 +714,7 @@ body::after{
 }
 .bc-click-hint {
   position: absolute; bottom: 16px; right: 18px;
-  font-size: .68rem; font-weight: 500; letter-spacing: .06em;
+  font-size: .75rem; font-weight: 500; letter-spacing: .06em;
   color: var(--c-primary-dk); opacity: 0;
   transition: opacity .25s; display: flex; align-items: center; gap: 5px;
 }
@@ -755,7 +756,7 @@ body::after{
   transition: all .2s; cursor: pointer; border: none;
 }
 .s-modal-close:hover { background: rgba(255,255,255,.2); color: #fff; }
-.s-modal-cat { font-size: .68rem; font-weight: 600; letter-spacing:.12em; color: var(--c-accent-lt); margin-bottom: 10px; text-transform:uppercase; }
+.s-modal-cat { font-size: .75rem; font-weight: 600; letter-spacing:.12em; color: var(--c-accent-lt); margin-bottom: 10px; text-transform:uppercase; }
 .s-modal-title { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--c-pcln); line-height: 1.15; margin-bottom: 8px; }
 .s-modal-sub { font-size: .88rem; color: rgba(255,255,255,.8); font-weight: 400; line-height: 1.65; }
 .s-modal-body { padding: 36px 40px; flex: 1; }
@@ -775,7 +776,7 @@ body::after{
   padding: 20px 24px; border-radius: 2px; display: flex;
   align-items: center; justify-content: space-between; margin-bottom: 20px;
 }
-.s-price-from { font-size: .68rem; letter-spacing: .08em; color: var(--c-accent-lt); text-transform:uppercase; }
+.s-price-from { font-size: .75rem; letter-spacing: .08em; color: var(--c-accent-lt); text-transform:uppercase; }
 .s-price-val { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
 .s-modal-book {
   width: 100%; padding: 14px; background: var(--c-primary-dd); color: #fff;
@@ -938,7 +939,7 @@ body::after{
   gap: 6px;
 }
 .mv-tag {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--c-primary-dk);
@@ -948,7 +949,7 @@ body::after{
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--c-soft);
   font-weight: 500;
 }
@@ -1031,7 +1032,7 @@ body::after{
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: #087E84;
   background: #EAF6F7;
@@ -1079,8 +1080,8 @@ body::after{
   font-weight: 500;
 }
 .m-card-contact-line:hover { text-decoration: underline; color: #D6F5F7; }
-.m-reg-line { font-size: 9.5px; color: rgba(255, 255, 255, 0.7); }
-.m-card-address { color: rgba(255, 255, 255, 0.9); font-size: 10px; line-height: 1.35; }
+.m-reg-line { font-size: 11px; color: rgba(255, 255, 255, 0.7); }
+.m-card-address { color: rgba(255, 255, 255, 0.9); font-size: 11px; line-height: 1.35; }
 .m-card-address strong { display: block; color: #FFFFFF; font-size: 10.5px; margin-bottom: 2px; }
 
 /* Card Actions */
@@ -1098,7 +1099,7 @@ body::after{
   gap: 4px;
   background: #FFFFFF;
   color: #087E84;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
@@ -1116,7 +1117,7 @@ body::after{
 
 @media(max-width: 720px) {
   .m-card-stage { height: 235px; }
-  .m-card-info-grid { grid-template-columns: 1fr; gap: 6px; font-size: 10px; }
+  .m-card-info-grid { grid-template-columns: 1fr; gap: 6px; font-size: 11px; }
 }
 
 
@@ -1171,8 +1172,8 @@ body::after{
 }
 
 .cf-sum {
-  padding: 13px 16px; background: rgba(255, 255, 255, .08); border-left: 3px solid var(--c-accent-lt);
-  border-radius: 2px; font-size: .86rem; color: rgba(255, 255, 255, .9); line-height: 1.6; margin-bottom: 16px;
+  padding: 13px 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(141, 224, 228, .35);
+  border-radius: 10px; font-size: .86rem; color: rgba(255, 255, 255, .9); line-height: 1.6; margin-bottom: 16px;
 }
 .cf-sum strong { color: #FFFFFF; font-weight: 600; }
 
@@ -1211,7 +1212,7 @@ body::after{
 <div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
   <div class="img-lightbox-inner">
     <button class="lb-close" id="lbClose" aria-label="Close lightbox">&#10005;</button>
-    <img id="lbImg" src="" alt=""/>
+    <img id="lbImg" alt=""/>
     <div class="lb-caption" id="lbCaption"></div>
   </div>
 </div>
@@ -1293,9 +1294,9 @@ body::after{
 
               <div class="m-card-info-grid">
                 <div>
-                  <a id="vcDocPhoneLink" href="tel:+9190368686962" class="m-card-contact-line">
+                  <a id="vcDocPhoneLink" href="tel:+919036886962" class="m-card-contact-line">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <span id="vcDocPhone">+91 90368 686962</span>
+                    <span id="vcDocPhone">+91 90368 86962</span>
                   </a>
                   <a id="vcDocEmailLink" href="mailto:theju.tsr@gmail.com" class="m-card-contact-line">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1841,7 +1842,7 @@ body::after{
           </div>
           <div class="c-item">
             <div class="c-lbl">Hours</div>
-            <div class="c-val">Mon &ndash; Fri &nbsp;9:00 &ndash; 19:00<br>Saturday &nbsp;&nbsp;9:00 &ndash; 17:00</div>
+            <div class="c-val">Mon &ndash; Fri &nbsp;10:00 &ndash; 19:00<br>Closed Saturday and Sunday</div>
           </div>
         </div>
         <div style="margin-top:28px" data-r="up" data-rd="4">
@@ -2267,9 +2268,9 @@ const TEAM_DATA = {
     role: 'Oral & Maxillofacial Surgery',
     quals: ['BDS', 'MDS (Oral & Maxillofacial Surgery)'],
     bio: 'Dr Thejaswini B L is an Oral & Maxillofacial Surgeon specializing in minor oral surgical procedures, impacted wisdom extractions, jaw reconstructions, and implantology. She is committed to clinical precision and gentle surgical recovery.',
-    avail: 'Accepting patients — Mon to Sat',
+    avail: 'Accepting patients — Mon to Fri',
     img: '/assets/doctor_priya.jpg',
-    phone: '+91 90368 686962',
+    phone: '+91 90368 86962',
     email: 'theju.tsr@gmail.com',
     regNo: 'Reg. no. [number]',
     address: 'No. 23/B, 1st Floor, Next to Vidyavardhaka School, 1st \'N\' Block, Rajajinagar, Bangalore – 560010.'
@@ -2282,7 +2283,7 @@ const TEAM_DATA = {
     role: 'General & Restorative Dentistry',
     quals: ['BDS', 'MDS', '8 Years Practice'],
     bio: 'Dr. Priya Sharma leads restorative and preventive dental care at Trident Clinic. Known for her calm, communicative approach, she specializes in doing precisely what is necessary for long-term oral health without unnecessary procedures.\n\nShe holds a BDS and MDS, and actively contributes to continuing dental education in minimally invasive adhesive dentistry.',
-    avail: 'Accepting new patients - Mon to Sat',
+    avail: 'Accepting new patients - Mon to Fri',
     img: '/assets/doctor_priya.jpg'
   },
   arjun: {
@@ -2293,7 +2294,7 @@ const TEAM_DATA = {
     role: 'Orthodontics',
     quals: ['BDS', 'MDS Orthodontics', '10 Years Practice'],
     bio: 'Dr. Arjun Nair is a specialist orthodontist with ten years of clinical practice in fixed appliances and modern clear aligner therapy. He treats adolescents and adults with an emphasis on long-term facial aesthetics and post-treatment stability.\n\nHe works closely with patients to ensure that treatment timelines and retention protocols are transparent from the first consultation.',
-    avail: 'Accepting new patients - Mon, Wed, Fri & Sat',
+    avail: 'Accepting new patients - Mon, Wed & Fri',
     img: '/assets/doctor_arjun.jpg'
   },
   ent: {
@@ -2304,7 +2305,7 @@ const TEAM_DATA = {
     role: 'Ear, Nose & Throat Surgery',
     quals: ['MBBS', 'MS (ENT)', '12 Years Practice'],
     bio: 'Dr. Rajesh Kulkarni brings twelve years of dedicated surgical and diagnostic expertise across otology, rhinology, and laryngology. He specializes in advanced endoscopic sinus surgery (FESS), micro-ear surgery, and pediatric airway care.\n\nHis clinical philosophy prioritizes thorough endoscopic diagnostics before recommending procedural or surgical treatments.',
-    avail: 'Accepting new patients - Tue, Thu & Sat',
+    avail: 'Accepting new patients - Tue & Thu',
     img: '/assets/doctor_ent.jpg'
   }
 };
@@ -2645,20 +2646,20 @@ END:VCARD`;
   }
 
   var SLOTS = [
-    '09:00', '09:30', '10:00', '10:30',
+    '10:00', '10:30',
     '11:00', '11:30', '12:00', '12:30',
     '14:00', '14:30', '15:00', '15:30',
     '16:00', '16:30', '17:00', '17:30', '18:00'
   ];
 
-  // Generate 6 upcoming clinic dates, skipping Sundays
+  // Generate 6 upcoming clinic dates, Monday to Friday
   var dates = [];
   (function() {
     var cur = new Date();
     cur.setHours(12, 0, 0, 0);
     while (dates.length < 6) {
       cur.setDate(cur.getDate() + 1);
-      if (cur.getDay() !== 0) { // skip Sunday
+      if (cur.getDay() !== 0 && cur.getDay() !== 6) { // closed Saturday and Sunday
         dates.push(new Date(cur));
       }
     }
@@ -2775,7 +2776,7 @@ END:VCARD`;
     var sumEl = $('#twSum');
     if (sumEl) {
       sumEl.innerHTML = '<strong>' + esc($('#twName').value.trim()) + '</strong> &mdash; ' + esc($('#twSpec').value) + '<br>' +
-        fmtDate(d) + (isSat ? ' (Saturday clinic hours: 09:00 - 17:00)' : ' (Regular clinic hours: 09:00 - 19:00)');
+        fmtDate(d) + ' (Clinic hours: 10:00 - 19:00)';
     }
 
     var slotsCont = $('#twSlots');
@@ -2789,7 +2790,7 @@ END:VCARD`;
     var currentGroup = '';
 
     availableSlots.forEach(function(slotTime, idx) {
-      var group = (slotTime < '13:00') ? 'Morning (09:00 - 13:00)' : 'Afternoon & Evening (14:00 - 18:30)';
+      var group = (slotTime < '13:00') ? 'Morning (10:00 - 13:00)' : 'Afternoon & Evening (14:00 - 18:30)';
       if (group !== currentGroup) {
         html += '<div class="tw-grp">' + group + '</div>';
         currentGroup = group;
