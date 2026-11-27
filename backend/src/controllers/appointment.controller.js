@@ -4,7 +4,7 @@ const DoctorModel      = require('../models/doctor.model');
 const db               = require('../config/database');
 const mlService        = require('../services/mlService');
 const { inviteToPortal } = require('../services/patientAccess');
-const { success, created, notFound, badRequest, conflict, paginate } = require('../utils/response');
+const { success, created, error, notFound, badRequest, conflict, paginate } = require('../utils/response');
 const logger = require('../utils/logger');
 
 const AppointmentController = {
@@ -198,17 +198,18 @@ const AppointmentController = {
           gender: 'Other',
           date_of_birth: '1990-01-01',
           medical_history: bookingReason
-        }).catch(err => {
-          logger.warn('Failed to auto-create patient for public booking', { error: err.message });
-          return { patient_id: 1 };
         });
+      }
+
+      if (!patient || !patient.patient_id) {
+        throw new Error('Patient record could not be created');
       }
 
       const docId = doctor_id ? parseInt(doctor_id) : null;
       const apptDate = scheduled_at || new Date(Date.now() + 86400000 * 2).toISOString().slice(0, 16);
 
       const appt = await AppointmentModel.create({
-        patient_id: patient ? patient.patient_id : 1,
+        patient_id: patient.patient_id,
         doctor_id: docId,
         scheduled_at: apptDate,
         status: 'scheduled',
@@ -224,7 +225,7 @@ const AppointmentController = {
       });
     } catch (err) {
       logger.error('Public booking failed', { error: err.message });
-      return badRequest(res, 'Could not complete booking: ' + err.message);
+      return error(res, 'We could not complete your booking right now. Please call the clinic or try again shortly.', 500, 'BOOKING_FAILED');
     }
   }
 };
