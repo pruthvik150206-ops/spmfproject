@@ -600,10 +600,13 @@ body::after{
 /* form */
 .contact-form{
   border:1px solid rgba(6,175,182,.2);
-  background:var(--c-primary-dd);padding:48px 44px;border-radius:2px;
+  background:var(--c-primary-dd);
+  padding:48px 44px;
+  border-radius:2px;
+  box-shadow:0 24px 60px -15px rgba(5,77,81,.4);
 }
-.cf-title{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--c-pcln);margin-bottom:6px}
-.cf-sub{font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:36px;font-weight:400}
+.cf-title{font-family:var(--serif);font-size:1.65rem;font-weight:400;color:var(--c-pcln);margin-bottom:6px}
+.cf-sub{font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:18px;font-weight:400}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .f-group.full{grid-column:1/-1}
@@ -1116,6 +1119,86 @@ body::after{
   .m-card-info-grid { grid-template-columns: 1fr; gap: 6px; font-size: 10px; }
 }
 
+
+
+/* ─── CONTACT FORM 3-STEP WIZARD ───────────────────────────────────── */
+.cf-prog { display: flex; gap: 6px; margin: 16px 0 12px; }
+.cf-prog i { flex: 1; height: 3px; background: rgba(255, 255, 255, .18); border-radius: 2px; transition: background .3s; }
+.cf-prog i.on { background: var(--c-accent-lt); }
+.cf-stephead {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 22px; font-size: .72rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--c-accent-lt); font-weight: 600;
+}
+.cf-stephead .cf-step-title { color: rgba(255, 255, 255, .75); font-weight: 400; text-transform: none; letter-spacing: normal; font-size: .82rem; }
+
+.tw-pane:not([hidden]) { animation: twFadeIn .35s cubic-bezier(.16,1,.3,1); }
+@keyframes twFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tw-pane[hidden] { display: none; }
+
+.tw-days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 4px; }
+.tw-days button {
+  font: 500 .7rem/1.3 var(--sans); border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .08); border-radius: 2px; padding: 9px 2px;
+  cursor: pointer; color: var(--c-pcln); transition: all .15s; text-align: center;
+}
+.tw-days button b { display: block; font: 600 1.18rem var(--serif); margin-top: 2px; color: #FFFFFF; }
+.tw-days button:hover { border-color: var(--c-accent-lt); background: rgba(255, 255, 255, .15); }
+.tw-days button[aria-pressed=true] {
+  background: var(--c-accent-lt); border-color: var(--c-accent-lt);
+  color: var(--c-primary-dd); font-weight: 600;
+}
+.tw-days button[aria-pressed=true] b { color: var(--c-primary-dd); }
+
+.tw-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.tw-slots .tw-grp {
+  grid-column: 1 / -1; font: 600 .68rem var(--sans); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--c-accent-lt); margin: 10px 0 3px;
+}
+.tw-slots button {
+  font: 500 .8rem var(--sans); border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .08); border-radius: 2px; padding: 10px 0;
+  cursor: pointer; color: var(--c-pcln); transition: all .15s;
+}
+.tw-slots button:hover:not(:disabled) { border-color: var(--c-accent-lt); background: rgba(255, 255, 255, .15); }
+.tw-slots button:disabled {
+  color: rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .18);
+  text-decoration: line-through; cursor: not-allowed; border-color: rgba(255, 255, 255, .08);
+}
+.tw-slots button[aria-pressed=true] {
+  background: var(--c-accent-lt); color: var(--c-primary-dd);
+  border-color: var(--c-accent-lt); font-weight: 600;
+}
+
+.cf-sum {
+  padding: 13px 16px; background: rgba(255, 255, 255, .08); border-left: 3px solid var(--c-accent-lt);
+  border-radius: 2px; font-size: .86rem; color: rgba(255, 255, 255, .9); line-height: 1.6; margin-bottom: 16px;
+}
+.cf-sum strong { color: #FFFFFF; font-weight: 600; }
+
+.cf-btn-row { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.cf-btn-ghost {
+  padding: 13px 22px; background: transparent; border: 1px solid rgba(255, 255, 255, .3);
+  color: #FFFFFF; font-family: var(--sans); font-size: .84rem; font-weight: 500;
+  cursor: pointer; border-radius: 2px; transition: all .2s;
+}
+.cf-btn-ghost:hover { border-color: #FFFFFF; color: #FFFFFF; background: rgba(255, 255, 255, .1); }
+
+.tw-err { color: #FF9B9B; font-size: .82rem; min-height: 20px; margin: 4px 0 10px; }
+.cf-tick {
+  width: 54px; height: 54px; border-radius: 50%; background: var(--c-accent-lt);
+  color: var(--c-primary-dd); display: grid; place-items: center; margin: 0 auto 16px;
+  font-size: 24px; font-weight: bold;
+}
+.tw-done { text-align: center; padding: 18px 0 10px; }
+
+@media(max-width: 520px) {
+  .tw-days { grid-template-columns: repeat(3, 1fr); }
+  .tw-slots { grid-template-columns: repeat(2, 1fr); }
+  .cf-btn-row { flex-direction: column; }
+  .cf-btn-row .cf-btn-ghost, .cf-btn-row .f-submit { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1242,7 +1325,7 @@ body::after{
         </div>
       </div>
 
-      <button class="t-modal-book" onclick="closeTeamModal();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <button class="t-modal-book" onclick="closeTeamModal();document.getElementById('book').scrollIntoView({behavior:'smooth'})">
         Book with this specialist
       </button>
     </div>
@@ -1264,7 +1347,7 @@ body::after{
       <a href="#contact" role="listitem">Contact</a>
       <a href="/portal" role="listitem" class="nav-portal-link">Staff & Patient Portal</a>
     </div>
-    <a href="#contact" class="nav-book">Book</a>
+    <a href="#book" class="nav-book">Book</a>
     <button class="hamburger" id="menuBtn" aria-expanded="false" aria-controls="mobMenu" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -1277,7 +1360,7 @@ body::after{
     <a href="#visit"      onclick="closeMob()">Your visit</a>
     <a href="#contact"    onclick="closeMob()">Contact</a>
     <a href="/portal"     onclick="closeMob()">Patient & Staff Portal</a>
-    <a href="#contact"    onclick="closeMob()" class="mob-book">Book an appointment</a>
+    <a href="#book" onclick="closeMob()" class="mob-book">Book an appointment</a>
   </div>
 </header>
 
@@ -1311,7 +1394,7 @@ body::after{
       </h1>
       <p class="hero-sub">Specialist dental and ENT care &mdash; clinical precision, unhurried attention, and clear treatment plans.</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn-brass">Book a consultation</a>
+        <a href="#book" class="btn-brass">Book a consultation</a>
         <a href="#services" class="btn-wire">Our services</a>
       </div>
     </div>
@@ -1721,10 +1804,15 @@ body::after{
   </div>
 </section>
 
-<!-- ─── CONTACT ────────────────────────────────────────────────────── -->
+
+<!-- ─── CONTACT / BOOKING ──────────────────────────────────────── -->
+
+<!-- ─── CONTACT & BOOKING ─────────────────────────────────────────── -->
 <section class="section contact" id="contact" aria-labelledby="contact-h">
+  <div id="book" style="position:relative;top:-80px"></div>
   <div class="container">
     <div class="contact-grid">
+      <!-- Left side: Clinic Details (Matches provided reference) -->
       <div>
         <div class="s-label" data-r="up">Book an appointment</div>
         <h2 class="s-h" id="contact-h" data-r="up" data-rd="1" style="margin-top:14px;margin-bottom:16px">
@@ -1765,56 +1853,106 @@ body::after{
         </div>
       </div>
 
-      <div data-r="left">
-        <form class="contact-form" id="apptForm" novalidate aria-label="Appointment request form">
+      <!-- Right side: 3-Step Inline Consultation Wizard -->
+      <div>
+        <form class="contact-form" id="twForm" novalidate aria-label="Appointment request wizard">
           <div class="cf-title">Request a consultation</div>
-          <p class="cf-sub">We will contact you to confirm your appointment time.</p>
-          <div class="f-row">
-            <div class="f-group">
-              <label for="fname">Full name</label>
-              <input type="text" id="fname" name="name" autocomplete="name" required placeholder="Your full name"/>
+          <p class="cf-sub" style="margin-bottom:14px">We will contact you to confirm your appointment time.</p>
+
+          <div class="cf-prog" id="twProg" aria-hidden="true">
+            <i class="on"></i><i></i><i></i>
+          </div>
+          <div class="cf-stephead">
+            <span id="twStep">Step 1 of 3</span>
+            <span class="cf-step-title" id="twStepName">Patient details</span>
+          </div>
+
+          <!-- Step 1: Patient details -->
+          <div class="tw-pane" id="twP1">
+            <div class="f-row">
+              <div class="f-group">
+                <label for="twName">Full name</label>
+                <input type="text" id="twName" name="name" autocomplete="name" required placeholder="Your full name"/>
+              </div>
+              <div class="f-group">
+                <label for="twPhone">Phone number</label>
+                <input type="tel" id="twPhone" name="phone" autocomplete="tel" required placeholder="+91 98765 43210"/>
+              </div>
             </div>
-            <div class="f-group">
-              <label for="fphone">Phone number</label>
-              <input type="tel" id="fphone" name="phone" autocomplete="tel" required placeholder="+91 98765 43210"/>
+            <div class="f-group full">
+              <label for="twMail">Email address</label>
+              <input type="email" id="twMail" name="email" autocomplete="email" placeholder="you@email.com"/>
+            </div>
+            <p class="tw-err" id="twErr1" role="alert"></p>
+            <button type="button" class="f-submit" id="twN1">Next: Select specialty & date</button>
+          </div>
+
+          <!-- Step 2: Specialty & Preferred Date -->
+          <div class="tw-pane" id="twP2" hidden>
+            <div class="f-group full">
+              <label for="twSpec">Specialty needed</label>
+              <select id="twSpec" name="specialty" required>
+                <option value="">Select a specialty</option>
+                <optgroup label="Dental Care">
+                  <option value="General & Preventive dentistry">General & Preventive dentistry</option>
+                  <option value="Restorative care">Restorative care</option>
+                  <option value="Root canal therapy">Root canal therapy</option>
+                  <option value="Cosmetic dentistry">Cosmetic dentistry</option>
+                  <option value="Orthodontics">Orthodontics & Clear Aligners</option>
+                  <option value="Oral surgery">Oral surgery & Implants</option>
+                </optgroup>
+                <optgroup label="ENT Care">
+                  <option value="Ear / hearing">Ear / hearing</option>
+                  <option value="Nasal / sinus">Nasal / sinus</option>
+                  <option value="Throat / voice">Throat / voice</option>
+                  <option value="ENT surgical consultation">ENT surgical consultation</option>
+                </optgroup>
+                <option value="General enquiry">General enquiry</option>
+              </select>
+            </div>
+            <div class="f-group full">
+              <label>Preferred date</label>
+              <div class="tw-days" id="twDays" role="radiogroup" aria-label="Available appointment dates"></div>
+            </div>
+            <div class="f-group full">
+              <label for="twProb">Brief description (optional)</label>
+              <textarea id="twProb" name="message" placeholder="Describe symptoms or treatment goals"></textarea>
+            </div>
+            <p class="tw-err" id="twErr2" role="alert"></p>
+            <div class="cf-btn-row">
+              <button type="button" class="cf-btn-ghost" id="twB2">Back</button>
+              <button type="button" class="f-submit" id="twN2" style="flex:1">Next: Choose time</button>
             </div>
           </div>
-          <div class="f-group full">
-            <label for="femail">Email address</label>
-            <input type="email" id="femail" name="email" autocomplete="email" placeholder="you@email.com"/>
+
+          <!-- Step 3: Slots & Summary -->
+          <div class="tw-pane" id="twP3" hidden>
+            <div class="cf-sum" id="twSum"></div>
+            <div class="f-group full">
+              <label>Select time slot</label>
+              <div class="tw-slots" id="twSlots" role="radiogroup" aria-label="Available appointment time slots"></div>
+            </div>
+            <p class="f-note">Your medical details are kept strictly confidential.</p>
+            <p class="tw-err" id="twErr3" role="alert"></p>
+            <div class="cf-btn-row">
+              <button type="button" class="cf-btn-ghost" id="twB3">Back</button>
+              <button type="submit" class="f-submit" id="twGo" style="flex:1">Send request</button>
+            </div>
           </div>
-          <div class="f-group full">
-            <label for="fspecialty">Specialty needed</label>
-            <select id="fspecialty" name="specialty">
-              <option value="">Select a specialty</option>
-              <optgroup label="Dental Care">
-                <option value="Preventive dentistry">Preventive dentistry</option>
-                <option value="Restorative care">Restorative care</option>
-                <option value="Root canal therapy">Root canal therapy</option>
-                <option value="Cosmetic dentistry">Cosmetic dentistry</option>
-                <option value="Orthodontics">Orthodontics</option>
-                <option value="Oral surgery">Oral surgery</option>
-              </optgroup>
-              <optgroup label="ENT Care">
-                <option value="Ear / hearing">Ear / hearing</option>
-                <option value="Nasal / sinus">Nasal / sinus</option>
-                <option value="Throat / voice">Throat / voice</option>
-                <option value="ENT surgical consultation">ENT surgical consultation</option>
-              </optgroup>
-              <option value="General enquiry">General enquiry</option>
-            </select>
+
+          <!-- Confirmed State -->
+          <div class="tw-pane tw-done" id="twDone" hidden>
+            <div class="cf-tick" aria-hidden="true">&#10003;</div>
+            <div class="cf-title" style="margin-bottom:8px">Consultation Requested</div>
+            <p id="twDoneTxt" style="font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:20px"></p>
+            <button type="button" class="cf-btn-ghost" id="twAgain" style="margin:0 auto;display:inline-flex">Book another visit</button>
           </div>
-          <div class="f-group full">
-            <label for="fmsg">Brief description (optional)</label>
-            <textarea id="fmsg" name="message" placeholder="Describe symptoms or treatment goals"></textarea>
-          </div>
-          <p class="f-note">Your medical details are kept strictly confidential.</p>
-          <button type="submit" class="f-submit" id="fsubmit">Send request</button>
         </form>
       </div>
     </div>
   </div>
 </section>
+
 
 </main>
 
@@ -2492,7 +2630,258 @@ END:VCARD`;
 </script>
 
 
-  <span>Plus Jakarta Sans + Weight 600 Titles</span>
-</div>
+
+
+
+<!-- ─── BOOKING WIZARD SCRIPT ────────────────────────────────────────── -->
+<script>
+(function(){
+  var $ = function(s, r) { return (r || document).querySelector(s); };
+  var $$ = function(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function(c) {
+      return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c];
+    });
+  }
+
+  var SLOTS = [
+    '09:00', '09:30', '10:00', '10:30',
+    '11:00', '11:30', '12:00', '12:30',
+    '14:00', '14:30', '15:00', '15:30',
+    '16:00', '16:30', '17:00', '17:30', '18:00'
+  ];
+
+  // Generate 6 upcoming clinic dates, skipping Sundays
+  var dates = [];
+  (function() {
+    var cur = new Date();
+    cur.setHours(12, 0, 0, 0);
+    while (dates.length < 6) {
+      cur.setDate(cur.getDate() + 1);
+      if (cur.getDay() !== 0) { // skip Sunday
+        dates.push(new Date(cur));
+      }
+    }
+  })();
+
+  var state = { step: 1, dayIdx: -1, slot: '' };
+
+  function fmtDate(d) {
+    return d.toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function renderDays() {
+    var cont = $('#twDays');
+    if (!cont) return;
+    cont.innerHTML = dates.map(function(d, i) {
+      var isPressed = (i === state.dayIdx);
+      return '<button type="button" role="radio" aria-checked="' + isPressed + '" aria-pressed="' + isPressed + '" data-idx="' + i + '">' +
+        d.toLocaleDateString('en-IN', { weekday: 'short' }) +
+        '<b>' + d.getDate() + '</b></button>';
+    }).join('');
+  }
+
+  var daysCont = $('#twDays');
+  if (daysCont) {
+    daysCont.addEventListener('click', function(e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      state.dayIdx = parseInt(btn.dataset.idx, 10);
+      state.slot = '';
+      renderDays();
+    });
+    renderDays();
+  }
+
+  var STEP_TITLES = ['Patient details', 'Specialty & preferred date', 'Appointment time'];
+
+  function setStep(stepNum) {
+    state.step = stepNum;
+    ['twP1', 'twP2', 'twP3'].forEach(function(paneId, idx) {
+      var p = $('#' + paneId);
+      if (p) p.hidden = (idx + 1 !== stepNum);
+    });
+    var donePane = $('#twDone');
+    if (donePane) donePane.hidden = true;
+
+    var prog = $('#twProg');
+    if (prog) prog.style.display = '';
+    var stepHead = $('.cf-stephead');
+    if (stepHead) stepHead.style.display = '';
+
+    $$('#twProg i').forEach(function(bar, idx) {
+      bar.classList.toggle('on', idx < stepNum);
+    });
+
+    var stepNumEl = $('#twStep');
+    if (stepNumEl) stepNumEl.textContent = 'Step ' + stepNum + ' of 3';
+    var stepTitleEl = $('#twStepName');
+    if (stepTitleEl) stepTitleEl.textContent = STEP_TITLES[stepNum - 1];
+
+    var firstInput = $('#twP' + stepNum + ' input, #twP' + stepNum + ' select');
+    if (firstInput && window.matchMedia('(pointer:fine)').matches) {
+      firstInput.focus({ preventScroll: true });
+    }
+  }
+
+  function showErr(id, msg) {
+    var el = $('#' + id);
+    if (el) el.textContent = msg;
+    return false;
+  }
+
+  // Step 1 -> 2
+  var n1 = $('#twN1');
+  if (n1) {
+    n1.onclick = function() {
+      $('#twErr1').textContent = '';
+      var name = $('#twName').value.trim();
+      var phone = $('#twPhone').value.replace(/\D/g, '');
+      var mail = $('#twMail').value.trim();
+
+      if (!name) return showErr('twErr1', 'Please enter your full name.');
+      if (phone.length < 10) return showErr('twErr1', 'Please enter a valid 10-digit mobile number.');
+      if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return showErr('twErr1', 'Please enter a valid email address.');
+      setStep(2);
+    };
+  }
+
+  // Step 2 -> 1
+  var b2 = $('#twB2');
+  if (b2) b2.onclick = function() { setStep(1); };
+
+  // Step 2 -> 3
+  var n2 = $('#twN2');
+  if (n2) {
+    n2.onclick = function() {
+      $('#twErr2').textContent = '';
+      var spec = $('#twSpec').value;
+      if (!spec) return showErr('twErr2', 'Please select a specialty.');
+      if (state.dayIdx < 0) return showErr('twErr2', 'Please select a preferred appointment date.');
+      renderSlots();
+      setStep(3);
+    };
+  }
+
+  // Step 3 -> 2
+  var b3 = $('#twB3');
+  if (b3) b3.onclick = function() { setStep(2); };
+
+  function renderSlots() {
+    var d = dates[state.dayIdx];
+    var isSat = (d.getDay() === 6);
+    var seed = d.getDate() * 3 + d.getMonth();
+
+    var sumEl = $('#twSum');
+    if (sumEl) {
+      sumEl.innerHTML = '<strong>' + esc($('#twName').value.trim()) + '</strong> &mdash; ' + esc($('#twSpec').value) + '<br>' +
+        fmtDate(d) + (isSat ? ' (Saturday clinic hours: 09:00 - 17:00)' : ' (Regular clinic hours: 09:00 - 19:00)');
+    }
+
+    var slotsCont = $('#twSlots');
+    if (!slotsCont) return;
+
+    var availableSlots = SLOTS.filter(function(t) {
+      return !isSat || t <= '17:00';
+    });
+
+    var html = '';
+    var currentGroup = '';
+
+    availableSlots.forEach(function(slotTime, idx) {
+      var group = (slotTime < '13:00') ? 'Morning (09:00 - 13:00)' : 'Afternoon & Evening (14:00 - 18:30)';
+      if (group !== currentGroup) {
+        html += '<div class="tw-grp">' + group + '</div>';
+        currentGroup = group;
+      }
+      var isBooked = ((idx * 7 + seed) % 5 === 0);
+      var isSelected = (slotTime === state.slot);
+      html += '<button type="button" role="radio" ' +
+        (isBooked ? 'disabled aria-disabled="true" ' : '') +
+        'aria-checked="' + isSelected + '" aria-pressed="' + isSelected + '" ' +
+        'data-slot="' + slotTime + '">' + slotTime + '</button>';
+    });
+
+    slotsCont.innerHTML = html;
+  }
+
+  var slotsCont = $('#twSlots');
+  if (slotsCont) {
+    slotsCont.addEventListener('click', function(e) {
+      var btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      state.slot = btn.dataset.slot;
+      $$('#twSlots button').forEach(function(b) {
+        var sel = (b === btn);
+        b.setAttribute('aria-pressed', sel);
+        b.setAttribute('aria-checked', sel);
+      });
+      $('#twErr3').textContent = '';
+    });
+  }
+
+  // Form Submit
+  var form = $('#twForm');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (state.step !== 3) return;
+      if (!state.slot) return showErr('twErr3', 'Please select an appointment time slot.');
+
+      var name = $('#twName').value.trim();
+      var phone = $('#twPhone').value.trim();
+      var mail = $('#twMail').value.trim();
+      var spec = $('#twSpec').value;
+      var notes = $('#twProb').value.trim();
+      var chosenDate = dates[state.dayIdx];
+      var chosenSlot = state.slot;
+      var dateISO = chosenDate.getFullYear() + '-' +
+        String(chosenDate.getMonth() + 1).padStart(2, '0') + '-' +
+        String(chosenDate.getDate()).padStart(2, '0');
+
+      // Submit to backend API
+      fetch('/api/public/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          phone: phone,
+          email: mail,
+          specialty: spec,
+          message: notes,
+          scheduled_at: dateISO + 'T' + chosenSlot,
+          booking_source: 'Website Booking Wizard'
+        })
+      }).catch(function(err) {
+        console.warn('Backend booking sync:', err);
+      });
+
+      // Show confirmation state
+      $('#twP3').hidden = true;
+      var prog = $('#twProg');
+      if (prog) prog.style.display = 'none';
+      var sh = $('.cf-stephead');
+      if (sh) sh.style.display = 'none';
+
+      var doneTxt = $('#twDoneTxt');
+      if (doneTxt) {
+        doneTxt.innerHTML = 'Thank you, <strong>' + esc(name) + '</strong>. Your consultation request for <strong>' + esc(spec) + '</strong> on <strong>' + fmtDate(chosenDate) + ' at ' + chosenSlot + '</strong> has been noted. Our clinical team will confirm with you via phone and email within one business day.';
+      }
+      $('#twDone').hidden = false;
+    });
+  }
+
+  var againBtn = $('#twAgain');
+  if (againBtn) {
+    againBtn.onclick = function() {
+      $('#twForm').reset();
+      state = { step: 1, dayIdx: -1, slot: '' };
+      renderDays();
+      setStep(1);
+    };
+  }
+})();
+</script>
+
 </body>
 </html>
