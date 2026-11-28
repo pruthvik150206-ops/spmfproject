@@ -80,7 +80,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:clamp(24px,3vw,40px)}
 .front{background:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.slides{position:absolute;inset:-6px;transition:transform .6s var(--ease)}
+.slides{position:absolute;inset:0;transition:transform .6s var(--ease)}
 .slides{overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .75s var(--ease)}
 .slides img.on{transform:none}
@@ -99,6 +99,15 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .front-foot{position:relative;align-self:flex-start;display:flex;flex-direction:column;gap:10px;max-width:min(100%,420px);transition:transform .5s var(--ease);background:rgba(10,47,50,.86);color:#fff;border-radius:14px;padding:16px 20px}
 .front-foot p{margin:0;font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .front-foot span{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--on-dark-label)}
+.sl-name{font-size:13px;font-weight:700;color:var(--on-dark-label)}.sl-name em{font-style:normal;font-weight:500;color:var(--on-dark);margin-left:6px}
+@media (min-width:641px){
+  .card-inner{aspect-ratio:auto;height:clamp(420px,42vw,600px)}
+  .slides{inset:0 0 0 auto;height:100%;width:auto;aspect-ratio:4/5}
+  .dots{right:auto;left:clamp(24px,3vw,40px)}
+  .front-foot{background:none;border-radius:0;padding:0;max-width:calc(100% - clamp(420px,42vw,600px) * .8 - 2 * clamp(24px,3vw,40px));gap:14px}
+  .front-foot p{font-size:clamp(28px,3.2vw,46px);letter-spacing:-.02em;line-height:1.1}
+  .sl-name{font-size:14px}
+}
 .back{transform:rotateY(180deg);background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-content:end}
 .back div{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--teal);padding-top:20px}
 .back .k{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--on-dark-label)}
@@ -322,13 +331,14 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
     <div class="card-inner">
       <div class="face front">
         <span class="slides" id="slides" aria-hidden="true">
-          <picture><source media="(max-width:640px)" srcset="/assets/photos/clinic-4-m.jpg?v=2" width="800" height="1000"><img class="on" src="/assets/photos/clinic-4.jpg?v=2" width="1449" height="725" alt="" fetchpriority="high"></picture>
-          <picture><source media="(max-width:640px)" srcset="/assets/photos/clinic-1-m.jpg?v=2" width="800" height="1000"><img src="/assets/photos/clinic-1.jpg?v=2" width="1449" height="725" alt="" loading="lazy"></picture>
-          <picture><source media="(max-width:640px)" srcset="/assets/photos/clinic-2-m.jpg?v=2" width="800" height="1000"><img src="/assets/photos/clinic-2.jpg?v=2" width="1449" height="725" alt="" loading="lazy"></picture>
-          <picture><source media="(max-width:640px)" srcset="/assets/photos/clinic-3-m.jpg?v=2" width="800" height="1000"><img src="/assets/photos/clinic-3.jpg?v=2" width="1449" height="725" alt="" loading="lazy"></picture>
+          <img class="on" src="/assets/photos/clinic-4-m.jpg?v=2" width="800" height="1000" alt="" data-name="Reception" fetchpriority="high">
+          <img src="/assets/photos/clinic-1-m.jpg?v=2" width="800" height="1000" alt="" data-name="Treatment room" loading="lazy">
+          <img src="/assets/photos/clinic-2-m.jpg?v=2" width="800" height="1000" alt="" data-name="Sterilisation" loading="lazy">
+          <img src="/assets/photos/clinic-3-m.jpg?v=2" width="800" height="1000" alt="" data-name="Dental model" loading="lazy">
         </span>
         <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
         <div class="front-foot" id="cardText">
+          <b class="sl-name" id="slideName" aria-hidden="true">Reception <em>1 / 4</em></b>
           <p>One clinic for what<br>you chew, hear and breathe.</p>
           <span>TAP FOR NEXT PHOTO →</span>
         </div>
@@ -547,6 +557,7 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
     setTimeout(function () { prev.classList.add('snap'); prev.classList.remove('out'); void prev.offsetWidth; prev.classList.remove('snap'); }, 800);
     slideAt = next;
     slideDots.forEach(function (d, i) { d.classList.toggle('on', i === slideAt); });
+    $('#slideName').innerHTML = inc.getAttribute('data-name') + ' <em>' + (slideAt + 1) + ' / ' + slideImgs.length + '</em>';
   }
   card.addEventListener('click', function () {
     showSlide(slideAt + 1);
@@ -565,10 +576,9 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
   if (fine && !reduce) {
     card.addEventListener('mousemove', function (e) {
       var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      mark.style.transform = 'translate(' + (x * -10) + 'px,' + (y * -8) + 'px)';
       cardText.style.transform = 'translate(' + (x * -12) + 'px,' + (y * -8) + 'px)';
     });
-    card.addEventListener('mouseleave', function () { mark.style.transform = ''; cardText.style.transform = ''; });
+    card.addEventListener('mouseleave', function () { cardText.style.transform = ''; });
     var mag = $('#mag');
     mag.addEventListener('mousemove', function (e) {
       var r = mag.getBoundingClientRect();
