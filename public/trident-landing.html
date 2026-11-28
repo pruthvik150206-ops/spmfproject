@@ -85,7 +85,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .slides img.on{transform:none}
 .slides img.out{transform:translateX(-100%)}
 .slides img.snap{transition:none}
-.front .sample{position:absolute;left:clamp(24px,3vw,40px);top:clamp(24px,3vw,40px);bottom:auto;z-index:1;background:rgba(10,47,50,.88);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px}
 .dots{position:absolute;right:clamp(24px,3vw,40px);top:clamp(30px,3.4vw,46px);display:flex;gap:6px;z-index:1}
 .dots i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.45);transition:background .4s}
 .dots i.on{background:#fff}
@@ -154,9 +153,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .doc .ph>span{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:15px;font-weight:600;transition:transform .6s var(--ease)}
 .doc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s var(--ease)}
 .doc .ph{position:relative}.doc .ph.has-img{border:0}
-.doc .ph>.sample{width:auto;height:auto;display:block;transform:none;color:#fff;font-size:12px}
-/* photos: .sample tags mark stand-in images; delete the tag when the real photo is in */
-.sample{position:absolute;left:12px;bottom:12px;z-index:1;background:rgba(10,47,50,.88);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px}
 .drawer .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .drawer .pic{position:relative}.drawer .pic.has-img{border:0}
 .doc:hover .ph>span,.doc:hover .ph img{transform:scale(1.03)}
@@ -644,8 +640,7 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
   function openDoc(id) {
     var d = DOCTORS[id]; current = d; lastFocus = document.activeElement;
     $('#drKicker').textContent = d.kicker; $('#drName').textContent = d.name; $('#drQual').textContent = d.qual;
-    $('#drShort').textContent = d.short; $('#drPic').innerHTML = d.real ? '<img src="' + d.photo + '" alt="' + d.name + '" style="object-position:50% 30%">'
-      : '<img src="' + d.photo + '" alt="Sample portrait, to be replaced with a photo of ' + d.name + '" style="object-position:50% 25%"><span class="sample">Sample image</span>';
+    $('#drShort').textContent = d.short; $('#drPic').innerHTML = '<img src="' + d.photo + '" alt="' + d.name + '" style="object-position:50% 30%">';
     $('#drTreats').innerHTML = $$(d.group + ' .row').map(function (r) { return '<span>' + r.getAttribute('data-name') + '</span>'; }).join('');
     /* fields not yet supplied by the clinic show a highlighted placeholder */
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
