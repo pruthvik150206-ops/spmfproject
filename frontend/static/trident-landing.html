@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trident — Dental &amp; ENT Clinic, Bengaluru</title>
-<meta name="description" content="Trident Dental &amp; ENT Clinic, Rajajinagar, Bengaluru. Dental and ENT care under one roof. Care for your smile and senses.">
+<meta name="description" content="Trident Dental and ENT Clinic, Rajajinagar, Bengaluru: dental and ENT specialists under one roof. Call +91 90368 86962 or email tridentrajajinagar@gmail.com. Open Monday to Friday, 10 am to 7 pm.">
 <meta property="og:title" content="Trident — Dental &amp; ENT Clinic">
 <meta property="og:description" content="Care for your smile and senses. Dental and ENT care under one roof in Bengaluru.">
 <meta property="og:type" content="website">
@@ -75,11 +75,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;animation:fadein 1s both;animation-delay:2s}
 .hero-row p{margin:0;max-width:520px;font-size:19px;line-height:1.55;color:var(--ink-2)}
 .card{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;perspective:1800px;text-align:left}
-.card-inner{position:relative;height:clamp(340px,42vw,560px);transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.card-inner{position:relative;aspect-ratio:2/1;transform-style:preserve-3d;transition:transform .9s var(--ease)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:clamp(24px,3vw,40px)}
 .front{background:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.slides{position:absolute;inset:-14px;transition:transform .6s var(--ease)}
+.slides{position:absolute;inset:-6px;transition:transform .6s var(--ease)}
 .slides{overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .75s var(--ease)}
 .slides img.on{transform:none}
@@ -263,7 +263,7 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (max-width:640px){
   .nav-logo{height:36px}.top .btn{min-height:44px;padding:0 16px;font-size:13px}.top .book-top .arr{display:none}.lg-only{display:none}.sm-only{display:inline}
-  .card-inner{height:420px}.back{grid-template-columns:1fr;align-content:end}
+  .card-inner{aspect-ratio:4/5}.back{grid-template-columns:1fr;align-content:end}
   .front-foot span{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -564,7 +564,7 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
   if (fine && !reduce) {
     card.addEventListener('mousemove', function (e) {
       var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      mark.style.transform = 'translate(' + (x * -14) + 'px,' + (y * -10) + 'px)';
+      mark.style.transform = 'translate(' + (x * -10) + 'px,' + (y * -8) + 'px)';
       cardText.style.transform = 'translate(' + (x * -12) + 'px,' + (y * -8) + 'px)';
     });
     card.addEventListener('mouseleave', function () { mark.style.transform = ''; cardText.style.transform = ''; });

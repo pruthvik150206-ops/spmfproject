@@ -1800,16 +1800,16 @@ body::after{
         <div class="contact-details" data-r="up" data-rd="3">
           <div class="c-item">
             <div class="c-lbl">Phone</div>
-            <div class="c-val"><a href="tel:+918025531000">+91 80 2553 1000</a></div>
+            <div class="c-val"><a href="tel:+919036886962">+91 90368 86962</a></div>
           </div>
           <div class="c-item">
             <div class="c-lbl">Email</div>
-            <div class="c-val"><a href="mailto:care@tridentclinic.in">care@tridentclinic.in</a></div>
+            <div class="c-val"><a href="mailto:tridentrajajinagar@gmail.com">tridentrajajinagar@gmail.com</a></div>
           </div>
           <div class="c-item">
             <div class="c-lbl">Location</div>
             <div class="c-val">
-              12th Main Road, 4th Block, Rajajinagar<br>Bengaluru, Karnataka 560010<br>
+              No. 23/B, 1st Floor, Next to Vidyavardhaka School,<br>1st ‘N’ Block, Rajajinagar, Bengaluru 560010<br>
               <a href="https://share.google/87SUESxIOhgZW0rWg" target="_blank" rel="noopener noreferrer" style="color:var(--c-primary);font-weight:500;text-decoration:underline;text-underline-offset:3px;font-size:.82rem;display:inline-flex;align-items:center;gap:4px;margin-top:4px">
                 <span>Get directions on Google Maps &rarr;</span>
               </a>
@@ -1942,13 +1942,13 @@ body::after{
         </div>
         <p class="f-tag">Specialist dental and ENT care &mdash; clinical precision, unhurried attention.</p>
         <div class="f-contact">
-          12th Main Road, 4th Block, Rajajinagar<br>Bengaluru, Karnataka 560010<br>
+          No. 23/B, 1st Floor, Next to Vidyavardhaka School,<br>1st ‘N’ Block, Rajajinagar, Bengaluru 560010<br>
           <a href="https://share.google/87SUESxIOhgZW0rWg" target="_blank" rel="noopener noreferrer" class="f-dir-link">
             <span>Get directions on Google Maps</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a><br>
-          <a href="tel:+918025531000">+91 80 2553 1000</a><br>
-          <a href="mailto:care@tridentclinic.in">care@tridentclinic.in</a>
+          <a href="tel:+919036886962">+91 90368 86962</a><br>
+          <a href="mailto:tridentrajajinagar@gmail.com">tridentrajajinagar@gmail.com</a>
         </div>
       </div>
       <div>
@@ -2252,9 +2252,9 @@ const TEAM_DATA = {
   },
   priya: {
     name: 'Dr. Priya Sharma',
-    phone: '+91 80 2553 1000',
-    email: 'care@tridentclinic.in',
-    address: '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010',
+    phone: '+91 90368 86962',
+    email: 'tridentrajajinagar@gmail.com',
+    address: 'No. 23/B, 1st Floor, Next to Vidyavardhaka School, 1st ‘N’ Block, Rajajinagar, Bengaluru 560010',
     role: 'General & Restorative Dentistry',
     quals: ['BDS', 'MDS', '8 Years Practice'],
     bio: 'Dr. Priya Sharma leads restorative and preventive dental care at Trident Clinic. Known for her calm, communicative approach, she specializes in doing precisely what is necessary for long-term oral health without unnecessary procedures.\n\nShe holds a BDS and MDS, and actively contributes to continuing dental education in minimally invasive adhesive dentistry.',
@@ -2453,10 +2453,10 @@ function populateDoctorVisitingCard(key) {
   const d = TEAM_DATA[key] || TEAM_DATA['thejaswini'];
   document.getElementById('vcDocName').textContent = d.name;
   document.getElementById('vcDocRole').textContent = d.role;
-  document.getElementById('vcDocPhone').textContent = d.phone || '+91 80 2553 1000';
-  document.getElementById('vcDocPhoneLink').href = 'tel:' + (d.phone || '+918025531000').replace(/\s+/g, '');
-  document.getElementById('vcDocEmail').textContent = d.email || 'care@tridentclinic.in';
-  document.getElementById('vcDocEmailLink').href = 'mailto:' + (d.email || 'care@tridentclinic.in');
+  document.getElementById('vcDocPhone').textContent = d.phone || '+91 90368 86962';
+  document.getElementById('vcDocPhoneLink').href = 'tel:' + (d.phone || '+919036886962').replace(/\s+/g, '');
+  document.getElementById('vcDocEmail').textContent = d.email || 'tridentrajajinagar@gmail.com';
+  document.getElementById('vcDocEmailLink').href = 'mailto:' + (d.email || 'tridentrajajinagar@gmail.com');
   document.getElementById('vcDocReg').textContent = d.regNo || 'Reg. Specialist';
   document.getElementById('vcDocAddr').textContent = d.address || 'Trident Dental and ENT Clinic, Rajajinagar, Bangalore – 560010.';
 }
@@ -2548,11 +2548,11 @@ function triggerFlipCard(e) {
 function saveActiveDoctorVCard(e) {
   if (e) e.stopPropagation();
   const d = TEAM_DATA[activeDoctorKey] || TEAM_DATA['thejaswini'];
-  const phone = (d.phone || '+91 80 2553 1000').replace(/\s+/g, '');
-  const email = d.email || 'care@tridentclinic.in';
+  const phone = (d.phone || '+91 90368 86962').replace(/\s+/g, '');
+  const email = d.email || 'tridentrajajinagar@gmail.com';
   const name = d.name;
   const role = d.role;
-  const addr = d.address || '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010';
+  const addr = d.address || 'No. 23/B, 1st Floor, Next to Vidyavardhaka School, 1st ‘N’ Block, Rajajinagar, Bengaluru 560010';
 
   const vcf = `BEGIN:VCARD
 VERSION:3.0
