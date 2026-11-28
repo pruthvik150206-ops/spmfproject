@@ -183,7 +183,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .chips span{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(10,47,50,.14);font-size:14px;font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .facts div{display:flex;flex-direction:column;gap:4px;font-size:16px}
-.drawer .about{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.drawer .about{font-size:16px;line-height:1.65;color:var(--ink-2)}
+.drawer .about p{margin:0 0 12px}.drawer .about p:last-child{margin:0}
+.mem{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.mem li{font-size:15px;line-height:1.45;color:var(--ink-2);padding-left:16px;position:relative}
+.mem li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
 
 /* book */
 .book{background:var(--ink);color:#fff}
@@ -358,7 +362,7 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
       <span class="meta"><span class="k">DENTAL</span><span class="n">Dr Thejaswini B L</span><span class="q">MDS, Oral &amp; Maxillofacial Surgery</span><span class="v">View profile <span class="arr" aria-hidden="true">→</span></span></span>
     </button>
     <button type="button" class="doc reveal" data-doc="r" data-cursor="VIEW">
-      <span class="ph has-img"><img src="/assets/photos/dr-rohit.jpg" width="800" height="800" alt="Sample portrait, to be replaced with a photo of Dr Rohit K" loading="lazy"><span class="sample">Sample image</span></span>
+      <span class="ph has-img"><img src="/assets/photos/dr-rohit.jpg" width="1000" height="700" alt="Dr Rohit K" loading="lazy" style="object-position:51% 30%"></span>
       <span class="meta"><span class="k">EAR, NOSE &amp; THROAT</span><span class="n">Dr Rohit K</span><span class="q">MBBS, MS (ENT)</span><span class="v">View profile <span class="arr" aria-hidden="true">→</span></span></span>
     </button>
   </div>
@@ -385,14 +389,15 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
       <div><h3 id="drName"></h3><div class="qual" id="drQual"></div></div>
     </div>
     <div class="body">
+      <div class="about" id="drAbout"></div>
       <div><p class="kicker">TREATS</p><div class="chips" id="drTreats"></div></div>
       <div class="facts">
-        <div><span class="kicker">REG. NO.</span><span class="todo">[Registration number]</span></div>
-        <div><span class="kicker">LANGUAGES</span><span class="todo">[Languages]</span></div>
-        <div><span class="kicker">CONSULTS ON</span><span class="todo">[Days and times]</span></div>
-        <div><span class="kicker">EXPERIENCE</span><span class="todo">[Years]</span></div>
+        <div><span class="kicker">REG. NO.</span><span id="drReg"></span></div>
+        <div><span class="kicker">LANGUAGES</span><span id="drLang"></span></div>
+        <div><span class="kicker">CONSULTS ON</span><span id="drDays"></span></div>
+        <div><span class="kicker">EXPERIENCE</span><span id="drExp"></span></div>
       </div>
-      <p class="about"><span class="todo">[A few lines from the doctor, in their own words, about how they work with patients.]</span></p>
+      <div id="drMemBox"><p class="kicker">MEMBERSHIPS</p><ul class="mem" id="drMem"></ul></div>
       <button type="button" class="btn btn-ink btn-lg fill" id="drBook" style="align-self:flex-start">Book with <span id="drShort"></span> <span class="arr" aria-hidden="true">→</span></button>
     </div>
   </div>
@@ -456,7 +461,10 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
   var fine = mq('(pointer: fine)');
   var DOCTORS = {
     t: { photo: '/assets/photos/dr-thejaswini.jpg', kicker: 'DENTAL', name: 'Dr Thejaswini B L', short: 'Dr Thejaswini', qual: 'MDS, Oral & Maxillofacial Surgery', concern: 'Routine dental check-up', group: '#dental' },
-    r: { photo: '/assets/photos/dr-rohit.jpg', kicker: 'EAR, NOSE & THROAT', name: 'Dr Rohit K', short: 'Dr Rohit', qual: 'MBBS, MS (ENT)', concern: 'Ear, nose or throat concern', group: '#ent' }
+    r: { photo: '/assets/photos/dr-rohit.jpg', real: true, kicker: 'EAR, NOSE & THROAT', name: 'Dr Rohit K', short: 'Dr Rohit', qual: 'MBBS, MS (ENT)', concern: 'Ear, nose or throat concern', group: '#ent',
+      langs: 'Kannada, Hindi, English, Tamil', exp: 'In practice since 2010',
+      about: ['Dr Rohit K is an ENT surgeon (otorhinolaryngologist). He studied medicine at Kasturba Medical College, Mangalore, graduating MBBS in 2010, and completed his MS in ENT through the Rajiv Gandhi University of Health Sciences in 2015.', 'He treats the full range of ear, nose and throat problems: nasal and sinus allergies, tonsillitis, hearing loss, giddiness and headaches. His surgical work includes nasal endoscopy and endoscopic sinus surgery (FESS), tonsillectomy, ear reconstruction and otoplasty, congenital ear problems, cyst removal, and head and neck tumour surgery.', 'He takes time to explain each condition and what to expect from treatment, and puts weight on catching ENT problems early.'],
+      members: ['Life member, AOI Karnataka', 'Member, Indian College of Allergy, Asthma and Applied Immunology (ICAAI)', 'Junior member, European Academy of Allergy and Clinical Immunology (EAACI)', 'Member, Association of Laryngologists Bangalore (AOB)', 'Registered with the Karnataka Medical Council'] }
   };
   var BASE_CONCERNS = ['Routine dental check-up', 'Tooth pain or sensitivity', 'Ear, nose or throat concern', 'Cosmetic dentistry', 'Child consultation'];
 
@@ -566,8 +574,20 @@ footer .wrap{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:co
   function openDoc(id) {
     var d = DOCTORS[id]; current = d; lastFocus = document.activeElement;
     $('#drKicker').textContent = d.kicker; $('#drName').textContent = d.name; $('#drQual').textContent = d.qual;
-    $('#drShort').textContent = d.short; $('#drPic').innerHTML = '<img src="' + d.photo + '" alt="Sample portrait, to be replaced with a photo of ' + d.name + '" style="object-position:50% 25%"><span class="sample">Sample image</span>';
+    $('#drShort').textContent = d.short; $('#drPic').innerHTML = d.real ? '<img src="' + d.photo + '" alt="' + d.name + '" style="object-position:50% 30%">'
+      : '<img src="' + d.photo + '" alt="Sample portrait, to be replaced with a photo of ' + d.name + '" style="object-position:50% 25%"><span class="sample">Sample image</span>';
     $('#drTreats').innerHTML = $$(d.group + ' .row').map(function (r) { return '<span>' + r.getAttribute('data-name') + '</span>'; }).join('');
+    /* fields not yet supplied by the clinic show a highlighted placeholder */
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function fill(sel, v, ph) { $(sel).innerHTML = v ? esc(v) : '<span class="todo">' + ph + '</span>'; }
+    fill('#drReg', d.reg, '[Registration number]');
+    fill('#drLang', d.langs, '[Languages]');
+    fill('#drDays', d.days, '[Days and times]');
+    fill('#drExp', d.exp, '[Years]');
+    $('#drAbout').innerHTML = d.about ? d.about.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('')
+      : '<p><span class="todo">[A few lines about how the doctor works with patients.]</span></p>';
+    $('#drMemBox').hidden = !d.members;
+    $('#drMem').innerHTML = (d.members || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
     drawer.classList.add('open'); document.body.style.overflow = 'hidden';
     $('#drawerClose').focus();
   }
