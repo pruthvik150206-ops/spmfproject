@@ -97,7 +97,16 @@ app.get('/api/debug-paths', (req, res) => {
   res.json({ cwd: process.cwd(), dirname: __dirname, resolved: staticPath, landingExists, candidates: results });
 });
 
-app.get(['/', '/landing', '/landing.html'], (req, res) => {
+// Home page: trident-landing.html. The previous landing page stays reachable at /landing.
+app.get('/', (req, res) => {
+  const homeFile = path.join(staticPath, 'trident-landing.html');
+  if (fs.existsSync(homeFile)) {
+    return res.sendFile(homeFile);
+  }
+  return res.status(500).json({ error: 'trident-landing.html not found', tried: homeFile });
+});
+
+app.get(['/landing', '/landing.html'], (req, res) => {
   const landingFile = path.join(staticPath, 'landing.html');
   if (fs.existsSync(landingFile)) {
     return res.sendFile(landingFile);

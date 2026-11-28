@@ -19,7 +19,7 @@
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/index.js" },
-    { "src": "/", "dest": "/public/landing.html" },
+    { "src": "/", "dest": "/public/trident-landing.html" },
     { "src": "/landing", "dest": "/public/landing.html" },
     { "src": "/dms", "dest": "/public/dms.html" },
     { "src": "/portal", "dest": "/public/portal.html" },
