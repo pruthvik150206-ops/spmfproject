@@ -9,8 +9,6 @@
 <link rel="preload" as="image" href="/assets/trident-new-logo-white.png"/>
 <link rel="preload" as="image" href="/assets/hero_clinic.jpg"/>
 <link rel="preload" as="image" href="/assets/doctor_priya.jpg"/>
-<link rel="preload" as="image" href="/assets/doctor_arjun.jpg"/>
-<link rel="preload" as="image" href="/assets/doctor_ent.jpg"/>
 <meta property="og:title" content="Trident &mdash; Dental &amp; ENT Clinic"/>
 <meta property="og:description" content="Care for your smile and senses. Specialist dental and ENT care in Bengaluru."/>
 <meta property="og:type" content="website"/>
@@ -504,7 +502,7 @@ body::after{
 .team-header{margin-bottom:64px}
 .team-header .s-label{color:var(--c-accent-lt)}
 .team-header .s-h{font-weight:600!important;letter-spacing:-0.02em;color:var(--c-pcln)}
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
 .team-card{
   background:rgba(255,255,255,.07);
   border:1px solid rgba(255,255,255,.1);
@@ -1721,29 +1719,6 @@ body::after{
         </div>
       </div>
 
-      <div class="team-card" data-r="up" data-rd="1" data-team="arjun" tabindex="0" role="button" aria-label="View Dr. Arjun Nair profile">
-        <div class="team-img">
-          <img src="/assets/doctor_arjun.jpg"
-               alt="Dr. Arjun Nair — Orthodontics specialist" loading="lazy"/>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Dr. Arjun Nair</div>
-          <div class="team-role">Orthodontics</div>
-          <p class="team-note">BDS, MDS (Orthodontics) &mdash; ten years of specialist practice. Certified in fixed appliances and clear aligner systems for children and adults.</p>
-        </div>
-      </div>
-
-      <div class="team-card" data-r="up" data-rd="2" data-team="ent" tabindex="0" role="button" aria-label="View Dr. Rajesh Kulkarni profile">
-        <div class="team-img">
-          <img src="/assets/doctor_ent.jpg"
-               alt="Dr. Rajesh Kulkarni — Ear, Nose & Throat Surgery specialist" loading="lazy"/>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Dr. Rajesh Kulkarni</div>
-          <div class="team-role">Ear, Nose & Throat Surgery</div>
-          <p class="team-note">MBBS, MS (ENT) &mdash; twelve years of surgical practice. Specialising in endoscopic sinus surgery, micro-ear surgery, and diagnostic endoscopy.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -2285,28 +2260,6 @@ const TEAM_DATA = {
     bio: 'Dr. Priya Sharma leads restorative and preventive dental care at Trident Clinic. Known for her calm, communicative approach, she specializes in doing precisely what is necessary for long-term oral health without unnecessary procedures.\n\nShe holds a BDS and MDS, and actively contributes to continuing dental education in minimally invasive adhesive dentistry.',
     avail: 'Accepting new patients - Mon to Fri',
     img: '/assets/doctor_priya.jpg'
-  },
-  arjun: {
-    name: 'Dr. Arjun Nair',
-    phone: '+91 80 2553 1000',
-    email: 'care@tridentclinic.in',
-    address: '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010',
-    role: 'Orthodontics',
-    quals: ['BDS', 'MDS Orthodontics', '10 Years Practice'],
-    bio: 'Dr. Arjun Nair is a specialist orthodontist with ten years of clinical practice in fixed appliances and modern clear aligner therapy. He treats adolescents and adults with an emphasis on long-term facial aesthetics and post-treatment stability.\n\nHe works closely with patients to ensure that treatment timelines and retention protocols are transparent from the first consultation.',
-    avail: 'Accepting new patients - Mon, Wed & Fri',
-    img: '/assets/doctor_arjun.jpg'
-  },
-  ent: {
-    name: 'Dr. Rajesh Kulkarni',
-    phone: '+91 80 2553 1000',
-    email: 'care@tridentclinic.in',
-    address: '12th Main Road, 4th Block, Rajajinagar, Bengaluru 560010',
-    role: 'Ear, Nose & Throat Surgery',
-    quals: ['MBBS', 'MS (ENT)', '12 Years Practice'],
-    bio: 'Dr. Rajesh Kulkarni brings twelve years of dedicated surgical and diagnostic expertise across otology, rhinology, and laryngology. He specializes in advanced endoscopic sinus surgery (FESS), micro-ear surgery, and pediatric airway care.\n\nHis clinical philosophy prioritizes thorough endoscopic diagnostics before recommending procedural or surgical treatments.',
-    avail: 'Accepting new patients - Tue & Thu',
-    img: '/assets/doctor_ent.jpg'
   }
 };
 
