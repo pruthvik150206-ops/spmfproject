@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Trident Dental &amp; ENT Clinic &mdash; DMS</title>
-  <link rel="icon" type="image/png" href="/assets/trident-mark.png" />
-  <link rel="preload" as="image" href="/assets/trident-logo.png?v=2" />
-  <link rel="preload" as="image" href="/assets/trident-logo-light.png?v=3" />
+  <title>Smile Clinic &mdash; DMS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/smile-clinic-mark.svg" />
+  <link rel="preload" as="image" href="/assets/smile-clinic-logo-badge.svg" />
+  <link rel="preload" as="image" href="/assets/smile-clinic-logo-badge.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -466,10 +466,10 @@
       border-bottom: 1px solid var(--border)
     }
     .theme-logo {
-      content: url('/assets/trident-logo-light.png?v=3');
+      content: url('/assets/smile-clinic-logo-badge.svg');
     }
     [data-theme="dark"] .theme-logo {
-      content: url('/assets/trident-logo.png?v=2');
+      content: url('/assets/smile-clinic-logo-badge.svg');
     }
 
     .sb-logo-name {
@@ -1748,8 +1748,8 @@
           : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Dark mode</span>';
       });
       document.querySelectorAll('.theme-logo').forEach(img => {
-        const logoSrc = isDark ? '/assets/trident-logo.png?v=2' : '/assets/trident-logo-light.png?v=3';
-        const fallbackSrc = isDark ? 'assets/trident-logo.png?v=2' : 'assets/trident-logo-light.png?v=3';
+        const logoSrc = isDark ? '/assets/smile-clinic-logo-badge.svg' : '/assets/smile-clinic-logo-badge.svg';
+        const fallbackSrc = isDark ? 'assets/smile-clinic-logo-badge.svg' : 'assets/smile-clinic-logo-badge.svg';
         img.src = logoSrc;
         img.onerror = function() { this.onerror = null; this.src = fallbackSrc; };
       });
@@ -1769,7 +1769,7 @@
   <div class="app">
     <aside class="sidebar">
       <div class="sb-logo" style="display:flex;align-items:center;padding:16px 14px;border-bottom:1px solid var(--border)">
-        <img class="theme-logo" src="${isDark ? '/assets/trident-logo.png?v=2' : '/assets/trident-logo-light.png?v=3'}" onerror="this.onerror=null;this.src=getTheme()==='dark'?'assets/trident-logo.png?v=2':'assets/trident-logo-light.png?v=3';" alt="Trident Dental &amp; ENT Clinic" style="height:42px;width:auto;max-width:100%;object-fit:contain;display:block" />
+        <img class="theme-logo" src="${isDark ? '/assets/smile-clinic-logo-badge.svg' : '/assets/smile-clinic-logo-badge.svg'}" onerror="this.onerror=null;this.src=getTheme()==='dark'?'assets/smile-clinic-logo-badge.svg':'assets/smile-clinic-logo-badge.svg';" alt="Smile Clinic" style="height:42px;width:auto;max-width:100%;object-fit:contain;display:block" />
       </div>
       <nav class="sb-nav">
         <div class="sb-sec">Navigation</div>
@@ -1824,14 +1824,14 @@
     </div>
     <div class="auth-brand">
       <div class="auth-logo" style="display:flex;align-items:center;margin-bottom:24px">
-        <img src="/assets/trident-logo.png" onerror="this.onerror=null;this.src='assets/trident-logo.png?v=2';" alt="Trident Dental &amp; ENT Clinic" style="height:56px;width:auto;object-fit:contain;display:block" />
+        <img src="/assets/smile-clinic-logo-badge.svg" onerror="this.onerror=null;this.src='assets/smile-clinic-logo-badge.svg';" alt="Smile Clinic" style="height:56px;width:auto;object-fit:contain;display:block" />
       </div>
       <div class="auth-hl">
         <h1>Aesthetic care,<br><em>clear records.</em></h1>
         <p>Dental &amp; ENT clinic management &mdash; appointments, patients, billing, and ML-powered insights in one place.</p>
       </div>
 
-      <div class="auth-copy">&copy; 2026 Trident Dental &amp; ENT Clinic</div>
+      <div class="auth-copy">&copy; 2026 Smile Clinic</div>
     </div>
 
     <div class="auth-form">
@@ -1881,7 +1881,7 @@
     function showRegister() {
       document.getElementById('app').innerHTML = `
   <div class="auth-wrap">
-    <div class="auth-brand"><div class="auth-logo" style="display:flex;align-items:center;margin-bottom:24px"><img src="/assets/trident-logo.png" onerror="this.onerror=null;this.src='assets/trident-logo.png?v=2';" alt="Trident Dental &amp; ENT Clinic" style="height:56px;width:auto;object-fit:contain;display:block" /></div><div class="auth-hl"><h1>Join the<br><i>team.</i></h1><p>Create a staff account to access the dashboard.</p></div><div class="auth-copy">&copy; 2026 Trident Dental &amp; ENT Clinic</div></div>
+    <div class="auth-brand"><div class="auth-logo" style="display:flex;align-items:center;margin-bottom:24px"><img src="/assets/smile-clinic-logo-badge.svg" onerror="this.onerror=null;this.src='assets/smile-clinic-logo-badge.svg';" alt="Smile Clinic" style="height:56px;width:auto;object-fit:contain;display:block" /></div><div class="auth-hl"><h1>Join the<br><i>team.</i></h1><p>Create a staff account to access the dashboard.</p></div><div class="auth-copy">&copy; 2026 Smile Clinic</div></div>
     <div class="auth-form"><div class="auth-box">
       <h2>Create account</h2><p class="sub">New staff registration</p>
       <div id="reg-err" style="display:none" class="err-msg"></div>
@@ -1914,13 +1914,13 @@
     </div>
     <div class="auth-brand">
       <div class="auth-logo" style="display:flex;align-items:center;margin-bottom:24px">
-        <img src="/assets/trident-logo.png" onerror="this.onerror=null;this.src='assets/trident-logo.png?v=2';" alt="Trident Dental &amp; ENT Clinic" style="height:56px;width:auto;object-fit:contain;display:block" />
+        <img src="/assets/smile-clinic-logo-badge.svg" onerror="this.onerror=null;this.src='assets/smile-clinic-logo-badge.svg';" alt="Smile Clinic" style="height:56px;width:auto;object-fit:contain;display:block" />
       </div>
       <div class="auth-hl">
         <h1>Patient Portal<br><em>Security Setup</em></h1>
         <p>Please establish your personal password to access your health records and appointments.</p>
       </div>
-      <div class="auth-copy">&copy; 2026 Trident Dental &amp; ENT Clinic</div>
+      <div class="auth-copy">&copy; 2026 Smile Clinic</div>
     </div>
     <div class="auth-form">
       <div class="auth-box">
@@ -2800,11 +2800,11 @@
           <!-- Top Header -->
           <div class="r-header">
             <div class="r-brand">
-              <img src="/assets/trident-logo.png" onerror="this.onerror=null;this.src='assets/trident-logo.png?v=2';" alt="Trident Dental and ENT Clinic" style="height:56px;width:auto;object-fit:contain;display:block" />
+              <img src="/assets/smile-clinic-logo-badge.svg" onerror="this.onerror=null;this.src='assets/smile-clinic-logo-badge.svg';" alt="Smile Clinic" style="height:56px;width:auto;object-fit:contain;display:block" />
             </div>
             <div class="r-inv-title-box">
               <div class="r-inv-title">INVOICE / RECEIPT</div>
-              <div class="r-inv-sub">TRIDENT DENTAL AND ENT CLINIC</div>
+              <div class="r-inv-sub">SMILE CLINIC</div>
             </div>
           </div>
 
@@ -2908,11 +2908,11 @@
             <!-- Footer -->
             <div class="r-footer">
               <div>
-                <div class="r-footer-clinic">TRIDENT DENTAL AND ENT CLINIC</div>
-                <div>No.23/B, 1st Floor, 1st “N” Block, Rajajinagar, Bangalore - 560010 &middot; +91 80 4123 7788 &middot; hello@tridentclinic.example</div>
+                <div class="r-footer-clinic">SMILE CLINIC</div>
+                <div>No. 12, 2nd Floor, Brigade Road, Bengaluru - 560001 &middot; +91 98000 12345 &middot; hello@smileclinic.example</div>
               </div>
               <div class="r-footer-thanks">
-                Thank you for choosing Trident.
+                Thank you for choosing Smile Clinic.
               </div>
             </div>
           </div>
@@ -2943,7 +2943,7 @@
       doc.write(`<!DOCTYPE html>
 <html>
 <head>
-  <title>Trident Dental &amp; ENT Clinic - Receipt</title>
+  <title>Smile Clinic - Receipt</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     @page { size: A4 portrait; margin: 8mm; }

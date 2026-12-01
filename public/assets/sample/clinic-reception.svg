@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F6F7"/><stop offset="1" stop-color="#CDEBEE"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C7A8"/><stop offset="1" stop-color="#BFA982"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<rect y="720" width="800" height="280" fill="url(#fl)"/>
+<circle cx="640" cy="230" r="90" fill="#fff" opacity=".7"/>
+<rect x="90" y="150" width="180" height="240" rx="12" fill="#fff" opacity=".85"/><rect x="104" y="164" width="152" height="212" rx="8" fill="#BFE6EA"/>
+<path d="M120 340 q30-60 60-20 t60-40" stroke="#06AFB6" stroke-width="6" fill="none"/>
+<rect x="120" y="500" width="560" height="220" rx="20" fill="#fff"/>
+<rect x="120" y="500" width="560" height="40" rx="20" fill="#06AFB6"/>
+<rect x="180" y="440" width="150" height="90" rx="8" fill="#2B3A4A"/><rect x="190" y="450" width="130" height="68" rx="4" fill="#7FD6DC"/><rect x="235" y="530" width="40" height="14" fill="#2B3A4A"/>
+<text x="400" y="640" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#0B6E75">RECEPTION</text>
+<ellipse cx="600" cy="800" rx="60" ry="14" fill="#0002"/><rect x="560" y="700" width="80" height="90" rx="10" fill="#E9B872"/>
+<path d="M600 700 c-40-80 -10-130 0-150 c10 20 40 70 0 150z" fill="#4CAF7A"/><path d="M600 700 c30-60 60-80 80-80 c-10 30 -40 60 -80 80z" fill="#6CC896"/>
+<rect x="70" y="800" width="200" height="60" rx="30" fill="#F4F7F8"/><rect x="70" y="760" width="200" height="50" rx="25" fill="#E3ECEF"/></svg>

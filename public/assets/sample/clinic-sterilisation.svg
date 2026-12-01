@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F4F5"/><stop offset="1" stop-color="#C8E6E9"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<rect x="100" y="260" width="600" height="420" rx="24" fill="#EEF3F5"/>
+<rect x="130" y="290" width="540" height="300" rx="16" fill="#2B3A4A"/>
+<rect x="150" y="310" width="500" height="260" rx="10" fill="#7FD6DC" opacity=".55"/>
+<circle cx="580" cy="635" r="22" fill="#06AFB6"/><rect x="150" y="620" width="140" height="30" rx="8" fill="#C9D6DC"/>
+<g stroke="#0B6E75" stroke-width="8" stroke-linecap="round">
+<path d="M230 360 v120"/><path d="M290 360 v120"/><path d="M350 360 v120"/></g>
+<g fill="#fff"><path d="M400 380 h160 l10 20 h-180z"/><rect x="410" y="400" width="140" height="10"/></g>
+<rect x="100" y="680" width="600" height="40" fill="#C9D6DC"/>
+<rect x="80" y="720" width="640" height="280" fill="#E3ECEF"/>
+<line x1="400" y1="720" x2="400" y2="1000" stroke="#C9D6DC" stroke-width="4"/>
+<circle cx="360" cy="800" r="8" fill="#9AA9B3"/><circle cx="440" cy="800" r="8" fill="#9AA9B3"/>
+<rect x="110" y="160" width="130" height="70" rx="10" fill="#fff"/><path d="M130 200 l20-24 l20 16 l30-30 l20 28" stroke="#06AFB6" stroke-width="6" fill="none"/>
+<text x="400" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#0B6E75">AUTOCLAVE</text></svg>
