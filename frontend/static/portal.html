@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
   <script>
@@ -1559,6 +1559,85 @@
         padding: 16px 20px;
       }
     }
+
+    /* ── TRIDENT REDESIGN ─────────────────────────── */
+    :root, [data-theme="light"] {
+      --bg: #F5F8F8; --surface: #FFFFFF; --surface2: #E9F4F5; --surface3: #DDEFF0;
+      --border: rgba(10,47,50,.09); --border-strong: rgba(10,47,50,.18);
+      --text: #0A2F32; --text2: #2C4A4D; --text3: #4A6366;
+      --brass: #06AFB6; --brass-lt: #30C5CB; --eu: #06AFB6;
+      --btn-primary-text: #0A2F32;
+      --r: 20px; --r-sm: 999px;
+      --font: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --serif: 'Montserrat', system-ui, sans-serif;
+      --shadow-sm: 0 1px 2px rgba(10,47,50,.04);
+      --shadow-md: 0 10px 30px rgba(10,47,50,.08);
+    }
+    [data-theme="dark"] {
+      --bg: #071E20; --surface: #0C2C2F; --surface2: #103639; --surface3: #164549;
+      --r: 20px; --r-sm: 999px;
+      --font: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --serif: 'Montserrat', system-ui, sans-serif;
+      --btn-primary-text: #0A2F32;
+    }
+    body { font-size: 14px; -webkit-font-smoothing: antialiased; }
+    .page-title, .auth-hl h1, .auth-box h2, .stat-val, .modal-head h3 { font-weight: 700; letter-spacing: -.02em; }
+    .page-title { font-size: 22px; }
+    .stat-val { font-size: 32px; }
+
+    /* buttons: pills */
+    .btn { min-height: 40px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    .btn-sm { min-height: 32px; padding: 0 14px; font-size: 12px; }
+    .btn-primary { background: var(--brass); border-color: var(--brass); color: #0A2F32; }
+    .btn-primary:hover { background: #0A2F32; border-color: #0A2F32; color: #fff; }
+    [data-theme="dark"] .btn-primary:hover { background: #fff; border-color: #fff; color: #0A2F32; }
+    .btn-secondary { background: transparent; border: 1.5px solid var(--text); color: var(--text); font-weight: 600; }
+    .btn-secondary:hover { background: var(--text); color: var(--bg); }
+
+    /* sidebar */
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); }
+    .sb-logo { padding: 22px 20px; }
+    .sb-sec { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--text3); padding: 0 12px; margin: 22px 0 8px; }
+    .nav-item { padding: 11px 14px; border-radius: 999px; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .nav-item:hover { background: var(--surface2); }
+    .nav-item.active { background: #06AFB6; color: #0A2F32; font-weight: 700; box-shadow: none; }
+    .nav-item.active .nav-icon { color: #0A2F32; }
+    .user-chip { border-radius: 999px; }
+    .av { background: #06AFB6; color: #0A2F32; font-weight: 700; }
+
+    /* topbar */
+    .topbar { height: 68px; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .theme-toggle-btn { border-radius: 999px; }
+
+    /* cards and panels */
+    .stat-card { border-radius: 24px; padding: 24px; box-shadow: none; border: 1px solid var(--border); }
+    .stat-card:hover { box-shadow: var(--shadow-md); }
+    .stat-label { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--text3); }
+    .panel { border-radius: 24px; box-shadow: none; }
+    .panel-head { padding: 18px 24px; }
+    .panel-title { font-size: 15px; font-weight: 700; }
+    .panel-body { padding: 24px; }
+
+    /* tables */
+    .tbl th { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text3); background: transparent; }
+    .tbl tbody tr:hover td { background: var(--surface2); }
+    .td-main { font-weight: 600; }
+
+    /* badges, inputs, modals */
+    .badge { border-radius: 999px; font-weight: 700; letter-spacing: .04em; padding: 4px 12px; }
+    .fg input, .fg select, .fg textarea, .searchinput { border-radius: 14px; }
+    .search .searchinput { border-radius: 999px; }
+    .fg label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text3); }
+    .modal { border-radius: 28px; }
+    .modal-head { border-bottom: 1px solid var(--border); }
+    .toast { border-radius: 999px; font-weight: 600; }
+    :focus-visible { outline: 3px solid #06AFB6; outline-offset: 2px; }
+
+    /* sign-in screen */
+    .auth-brand { background: #06AFB6; color: #0A2F32; }
+    .auth-brand .auth-hl h1, .auth-brand .auth-hl p, .auth-brand .auth-copy { color: #0A2F32; }
+    .auth-box { border-radius: 28px; }
+    .rpill, .auth-role-btn { border-radius: 20px; }
   </style>
 </head>
 
