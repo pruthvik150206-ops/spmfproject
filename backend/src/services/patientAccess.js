@@ -95,7 +95,7 @@ async function inviteToPortal(patientId, { force = false } = {}) {
   runSqlite(`UPDATE patients SET portal_invited_at = '${new Date().toISOString()}' WHERE patient_id = ${safeId};`);
 
   const portalUrl = process.env.PORTAL_URL || 'http://localhost:5000/portal';
-  const emailSubject = 'Your Trident Clinic Patient Portal Login';
+  const emailSubject = 'Your Smile Clinic Patient Portal Login';
   const emailText =
 `Hello ${p.first_name || 'Patient'},
 
@@ -107,11 +107,11 @@ Password: ${pw}   (temporary, valid for 7 days)
 
 For your security, you will be prompted to set your permanent password on your first sign-in.
 
-Trident Dental & ENT Clinic`;
+Smile Clinic`;
 
   const emailHtml = `
     <div style="font-family: system-ui, -apple-system, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px; border: 1px solid #CDECEE; border-radius: 12px; background: #FFFFFF; color: #0A2528;">
-      <div style="font-size: 20px; font-weight: 700; color: #054D51; margin-bottom: 6px;">Trident Dental &amp; ENT Clinic</div>
+      <div style="font-size: 20px; font-weight: 700; color: #054D51; margin-bottom: 6px;">Smile Clinic</div>
       <div style="font-size: 13px; color: #528589; margin-bottom: 22px;">Patient Portal Invitation</div>
 
       <p style="font-size: 14px; line-height: 1.6; margin-bottom: 16px;">
@@ -133,7 +133,7 @@ Trident Dental & ENT Clinic`;
       </div>
 
       <div style="font-size: 11px; color: #528589; line-height: 1.5; border-top: 1px solid #EAF6F7; padding-top: 14px;">
-        If you have questions, please contact Trident Clinic reception at +91 98451 89814.
+        If you have questions, please contact Smile Clinic reception at +91 98451 89814.
       </div>
     </div>
   `;
