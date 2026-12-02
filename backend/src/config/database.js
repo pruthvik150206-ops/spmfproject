@@ -13,7 +13,7 @@ const poolConfig = databaseUrl
       ssl: { rejectUnauthorized: false },
       max: parseInt(process.env.DB_POOL_MAX || '10'),
       idleTimeoutMillis: parseInt(process.env.DB_POOL_IDLE_MS || '30000'),
-      connectionTimeoutMillis: parseInt(process.env.DB_POOL_ACQUIRE_MS || '2500'),
+      connectionTimeoutMillis: parseInt(process.env.DB_POOL_ACQUIRE_MS || '8000'),
       keepAlive: true,
     }
   : {
@@ -24,7 +24,7 @@ const poolConfig = databaseUrl
       password: process.env.DB_PASSWORD || '',
       max:      parseInt(process.env.DB_POOL_MAX        || '10'),
       idleTimeoutMillis:    parseInt(process.env.DB_POOL_IDLE_MS    || '30000'),
-      connectionTimeoutMillis: parseInt(process.env.DB_POOL_ACQUIRE_MS || '2500'),
+      connectionTimeoutMillis: parseInt(process.env.DB_POOL_ACQUIRE_MS || '8000'),
       ssl: isSslEnabled ? { rejectUnauthorized: false } : false,
       keepAlive: true,
     };
