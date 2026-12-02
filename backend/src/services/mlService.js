@@ -16,7 +16,10 @@ const https = require('https');
 const http  = require('http');
 const logger = require('../utils/logger');
 
+// On Vercel, ML_SERVICE_URL is injected by the `ml` service binding (see vercel.json).
+// The localhost fallback is only for running the two services by hand.
 const ML_BASE     = process.env.ML_SERVICE_URL  || 'http://localhost:8001';
+const mlUrl = (route) => new URL(route, ML_BASE.endsWith('/') ? ML_BASE : ML_BASE + '/').toString();
 const ML_TIMEOUT  = parseInt(process.env.ML_TIMEOUT_MS || '4000');
 const MAX_RETRIES = 3;
 
@@ -127,7 +130,7 @@ const predictNoShow = async (appointmentData) => {
   }
 
   try {
-    const { status, body } = await httpPost(`${ML_BASE}/predict/no-show`, appointmentData);
+    const { status, body } = await httpPost(mlUrl('predict/no-show'), appointmentData);
     if (status !== 200) throw new Error(`ML service returned ${status}`);
     circuitSuccess();
 
@@ -147,7 +150,7 @@ const predictNoShow = async (appointmentData) => {
 const predictBatch = async (appointments) => {
   if (!circuitCheck()) return appointments.map(() => null);
   try {
-    const { status, body } = await httpPost(`${ML_BASE}/predict/batch`, { appointments });
+    const { status, body } = await httpPost(mlUrl('predict/batch'), { appointments });
     if (status !== 200) throw new Error(`ML batch returned ${status}`);
     circuitSuccess();
     return body.results;
@@ -164,7 +167,7 @@ const predictBatch = async (appointments) => {
 const explainPrediction = async (appointmentData) => {
   if (!circuitCheck()) return null;
   try {
-    const { status, body } = await httpPost(`${ML_BASE}/predict/explain`, appointmentData);
+    const { status, body } = await httpPost(mlUrl('predict/explain'), appointmentData);
     if (status !== 200) throw new Error(`ML explain returned ${status}`);
     circuitSuccess();
     return body;
@@ -180,9 +183,9 @@ const explainPrediction = async (appointmentData) => {
  */
 const checkHealth = () => {
   return new Promise((resolve) => {
-    const parsed = new URL(`${ML_BASE}/health`);
+    const parsed = new URL(mlUrl('health'));
     const lib    = parsed.protocol === 'https:' ? https : http;
-    const req = lib.request({ hostname: parsed.hostname, port: parsed.port, path: '/health', timeout: 2000 }, res => {
+    const req = lib.request({ hostname: parsed.hostname, port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80), path: parsed.pathname, timeout: 2000 }, res => {
       resolve({ reachable: res.statusCode === 200, circuit: circuit.open ? 'open' : 'closed' });
     });
     req.on('error', () => resolve({ reachable: false, circuit: circuit.open ? 'open' : 'closed' }));
