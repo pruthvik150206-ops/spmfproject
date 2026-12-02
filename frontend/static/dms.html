@@ -1561,7 +1561,7 @@
     }
 
     /* ── TRIDENT REDESIGN ─────────────────────────── */
-    :root, [data-theme="light"] {
+    :root:not([data-theme="dark"]), [data-theme="light"] {
       --bg: #F5F8F8; --surface: #FFFFFF; --surface2: #E9F4F5; --surface3: #DDEFF0;
       --border: rgba(10,47,50,.09); --border-strong: rgba(10,47,50,.18);
       --text: #0A2F32; --text2: #2C4A4D; --text3: #4A6366;
@@ -1574,6 +1574,9 @@
       --shadow-md: 0 10px 30px rgba(10,47,50,.08);
     }
     [data-theme="dark"] {
+      --text: #F5FBFC; --text2: #8DE0E4; --text3: #7FB3B7;
+      --border: rgba(141, 224, 228, 0.12); --border-strong: rgba(141, 224, 228, 0.22);
+      --brass: #06AFB6; --brass-lt: #30C5CB; --eu: #30C5CB;
       --bg: #071E20; --surface: #0C2C2F; --surface2: #103639; --surface3: #164549;
       --r: 20px; --r-sm: 999px;
       --font: 'Montserrat', system-ui, -apple-system, sans-serif;
@@ -2850,6 +2853,7 @@
     async function openPayment(invoiceId) {
       if (_payBusy) return;
       _payBusy = true;
+      toast('Opening secure checkout…');
       try {
         const [r] = await Promise.all([api('POST', '/payments/orders', { invoice_id: invoiceId }), loadCashfree()]);
         if (!r.success) { toast(r.error?.message || 'Could not start payment', 'err'); return; }
@@ -3425,10 +3429,10 @@
       <td style="font-size:12px;color:var(--text2)">${a.risk_level === 'High' ? 'Phone call' : a.risk_level === 'Medium' ? 'SMS reminder' : 'Automated'}</td>
     </tr>`;
       }).join('');
-      const feats = [['prior_no_shows', 0.281, 'var(--red)'], ['reminder_sent', 0.164, 'var(--green)'], ['lead_time_days', 0.132, 'var(--amber)'], ['has_insurance', 0.098, 'var(--green)'], ['distance_km', 0.081, 'var(--amber)'], ['treatment_cost', 0.073, 'var(--green)'], ['appointment_hour', 0.062, 'var(--amber)'], ['age', 0.051, 'var(--blue)'], ['day_of_week', 0.048, 'var(--amber)'], ['treatment_category', 0.037, 'var(--blue)']];
+      const feats = [['prior_no_shows', 0.412, 'var(--red)'], ['lead_time_days', 0.250, 'var(--amber)'], ['reminder_sent', 0.107, 'var(--green)'], ['has_insurance', 0.075, 'var(--green)'], ['treatment_cost', 0.060, 'var(--green)'], ['distance_km', 0.057, 'var(--amber)'], ['is_follow_up', 0.016, 'var(--blue)'], ['previous_appointments', 0.011, 'var(--blue)'], ['age', 0.009, 'var(--blue)'], ['treatment_category', 0.003, 'var(--blue)']];
       return `
   <div class="stats-grid">
-    <div class="stat-card" style="--accent-color:var(--brass)"><div class="stat-label">Model AUC-ROC</div><div class="stat-val">0.799</div><div class="stat-sub">no_show_xgboost v2.1</div></div>
+    <div class="stat-card" style="--accent-color:var(--brass)"><div class="stat-label">Model ROC-AUC</div><div class="stat-val">0.729</div><div class="stat-sub">Logistic Regression (synthetic data)</div></div>
     <div class="stat-card" style="--accent-color:var(--red)"><div class="stat-label">High risk</div><div class="stat-val">${high}</div><div class="stat-sub">Needs phone call</div></div>
     <div class="stat-card" style="--accent-color:var(--amber)"><div class="stat-label">Medium risk</div><div class="stat-val">${med}</div><div class="stat-sub">Send SMS</div></div>
     <div class="stat-card" style="--accent-color:var(--brass)"><div class="stat-label">Low risk</div><div class="stat-val">${appts.length - high - med}</div><div class="stat-sub">Auto-reminder OK</div></div>
@@ -3645,6 +3649,9 @@
         }
       }
     }
+
+    // Warm up the payment SDK so the checkout popup opens faster.
+    setTimeout(() => { try { if (STATE.user && typeof canSeeBilling === 'function' && canSeeBilling()) loadCashfree().catch(() => {}); } catch (e) {} }, 3000);
 
     // ═══════════════════════════════════════════════════════════
     //  AUTO REFRESH  (picks up website bookings without a manual reload)

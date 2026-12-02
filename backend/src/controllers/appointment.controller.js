@@ -42,6 +42,7 @@ const AppointmentController = {
   },
 
   async create(req, res) {
+   try {
     const { patient_id, doctor_id, scheduled_at, treatment_id, booking_source } = req.body;
     if (!patient_id || !scheduled_at)
       return badRequest(res, 'patient_id and scheduled_at are required');
@@ -101,6 +102,10 @@ const AppointmentController = {
     const full = await AppointmentModel.findById(appt.appointment_id);
     logger.info('Appointment created', { appointment_id: appt.appointment_id, risk: prediction?.risk_level });
     return created(res, { ...full, ...(prediction || {}) });
+   } catch (err) {
+    logger.error('Appointment create failed', { error: err.message });
+    return res.status(500).json({ success: false, error: { code: 'INTERNAL_ERROR', message: 'Could not create the appointment. Please try again.' } });
+   }
   },
 
   async update(req, res) {
@@ -173,7 +178,16 @@ const AppointmentController = {
   async publicBook(req, res) {
     try {
       const { first_name, last_name, name, email, phone, doctor_id, scheduled_at, reason, notes, specialty, message } = req.body;
-      const patientName = name || `${first_name || ''} ${last_name || ''}`.trim() || 'Guest Patient';
+      const patientName = name || `${first_name || ''} ${last_name || ''}`.trim();
+      const badReq = (m) => res.status(400).json({ success: false, error: { code: 'VALIDATION_ERROR', message: m } });
+      if (!patientName || patientName.length < 2 || patientName.length > 100) return badReq('Please enter your name.');
+      const phoneDigits = String(phone || '').replace(/[\s\-()]/g, '').replace(/^\+?91/, '');
+      if (!/^[6-9]\d{9}$/.test(phoneDigits)) return badReq('Please enter a valid 10-digit mobile number.');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) return badReq('Please enter a valid e-mail address.');
+      if (scheduled_at) {
+        const when = new Date(scheduled_at);
+        if (isNaN(when.getTime()) || when.getTime() < Date.now() - 60000) return badReq('Please choose a date and time in the future.');
+      }
       const bookingReason = reason || [specialty, message].filter(Boolean).join(' - ') || notes || 'Website Online Booking';
 
       let patient = null;
@@ -194,7 +208,7 @@ const AppointmentController = {
           first_name: fName,
           last_name: lName,
           email: email || `patient_${Date.now()}@smileclinic.in`,
-          phone: phone || '0000000000',
+          phone: phoneDigits,
           gender: 'Other',
           date_of_birth: '1990-01-01',
           medical_history: bookingReason

@@ -1,3 +1,4 @@
+const logger = require('../utils/logger');
 const db = require('../config/database');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -228,7 +229,26 @@ const AppointmentModel = {
   async cancel(appointmentId) {
     return this.update(appointmentId, { status: 'cancelled' });
   },
-  async hasConflict() { return false; },
+  // True when the doctor already has a non-cancelled appointment overlapping [scheduledAt, scheduledAt + duration).
+  async hasConflict(doctorId, scheduledAt, durationMins = 30, excludeId = null) {
+    if (!doctorId || !scheduledAt) return false;
+    try {
+      const { rows } = await db.query(
+        `SELECT 1 FROM appointments
+          WHERE doctor_id = $1
+            AND status NOT IN ('cancelled', 'no_show')
+            AND ($4::int IS NULL OR appointment_id <> $4)
+            AND scheduled_at < ($2::timestamptz + make_interval(mins => $3::int))
+            AND (scheduled_at + make_interval(mins => COALESCE(duration_mins, 30))) > $2::timestamptz
+          LIMIT 1`,
+        [parseInt(doctorId), scheduledAt, parseInt(durationMins) || 30, excludeId ? parseInt(excludeId) : null]
+      );
+      return rows.length > 0;
+    } catch (e) {
+      logger.warn('hasConflict check failed', { error: e.message });
+      return false;
+    }
+  },
   async addTreatment() { return true; },
   async removeTreatment() { return true; },
   async delete() { return true; }

@@ -91,6 +91,16 @@ const UserModel = {
   },
 
   async create({ username, email, passwordHash, role = 'patient' }) {
+    // Persist to PostgreSQL first so that foreign keys (patients.user_id etc.) point at a real row.
+    try {
+      const { rows } = await db.query(
+        `INSERT INTO users (username, email, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING *`,
+        [username, email, passwordHash, role]
+      );
+      if (rows && rows[0]) return rows[0];
+    } catch (e) {
+      logger.warn('UserModel.create: PostgreSQL insert failed, using in-memory fallback', { error: e.message });
+    }
     const newUser = {
       user_id: Math.floor(1000 + Math.random() * 9000),
       username,
