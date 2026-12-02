@@ -159,6 +159,7 @@ app.use('/api/patients',      patientRoutes);
 app.use('/api/doctors',       doctorRoutes);
 app.use('/api/appointments',  appointmentRoutes);
 app.use('/api/invoices',      billingRoutes);
+app.use('/api/payments',      require('./routes/payment.routes'));
 app.use('/api/treatments',    treatmentRoutes);
 app.use('/api/ml',            mlRoutes);
 app.use('/api/stats',         statsRoutes);

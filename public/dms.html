@@ -1663,6 +1663,18 @@
     .pw-toggle:hover { background: var(--surface2); }
     .btn-lg { min-height: 52px; font-size: 15px; }
     @media (max-width: 860px) { .auth-wrap { grid-template-columns: 1fr; } .auth-brand { padding: 32px 24px; gap: 24px; } .auth-points { display: none; } .auth-brand .auth-hl h1 { font-size: 30px; } }
+
+    /* SmilePay checkout */
+    .pay-modal { max-width: 460px; }
+    .pay-body { padding: 8px 24px 26px; }
+    .pay-amount { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+    .pay-done { text-align: center; padding-top: 34px; }
+    .pay-check { width: 64px; height: 64px; border-radius: 50%; background: #06AFB6; color: #0A2F32; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .pay-receipt { text-align: left; background: var(--surface2); border-radius: 18px; padding: 6px 18px; margin-bottom: 18px; }
+    .pay-receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .pay-receipt div:last-child { border-bottom: none; }
+    .pay-receipt span { color: var(--text3); }
+    .pay-receipt strong { font-family: monospace; font-size: 12px; word-break: break-all; text-align: right; }
   </style>
 </head>
 
@@ -2796,7 +2808,7 @@
     <td>${statusBadge(i.payment_status)}</td>
     <td>${esc(i.payment_method || '—')}</td>
     <td style="display:flex;gap:6px;align-items:center">
-      ${i.payment_status !== 'paid' ? `<button class="btn btn-sm btn-primary" onclick="markPaid(${i.invoice_id})">Mark paid</button>` : ''}
+      ${i.payment_status !== 'paid' && i.payment_status !== 'waived' ? `<button class="btn btn-sm btn-primary" onclick="openPayment(${i.invoice_id})">Collect payment</button><button class="btn btn-sm" style="border:1px solid var(--border);background:var(--surface2)" onclick="markPaid(${i.invoice_id})" title="Record a cash payment">Cash</button>` : ''}
       <button class="btn btn-sm" style="border:1px solid var(--border);background:var(--surface2)" onclick="openInvoiceReceipt(${i.invoice_id},'${esc(i.patient_name)}','${fmtD(i.issued_at)}','${fmtRs(i.total_amount)}','${esc(i.payment_status)}','${esc(i.payment_method||'')}')">Receipt</button>
     </td>
   </tr>`).join('');
@@ -2819,6 +2831,54 @@
   </div>`;
     }
     async function markPaid(id) { const m = prompt('Payment method (cash/card/upi/insurance):', 'cash'); if (!m) return; const r = await api('PATCH', `/invoices/${id}/pay`, { payment_method: m.toLowerCase() }); if (r.success) { toast('Marked as paid'); await loadData(); renderPage(); } else toast(r.error?.message || 'Error', 'er'); }
+
+
+    // ═══════════════════════════════════════════════════════════
+    //  CASHFREE CHECKOUT
+    // ═══════════════════════════════════════════════════════════
+    let _cfLoading = null, _payBusy = false;
+    function loadCashfree() {
+      if (window.Cashfree) return Promise.resolve();
+      if (!_cfLoading) _cfLoading = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+        sc.onload = resolve; sc.onerror = () => { _cfLoading = null; reject(new Error('Could not load Cashfree. Check your internet connection.')); };
+        document.head.appendChild(sc);
+      });
+      return _cfLoading;
+    }
+    async function openPayment(invoiceId) {
+      if (_payBusy) return;
+      _payBusy = true;
+      try {
+        const [r] = await Promise.all([api('POST', '/payments/orders', { invoice_id: invoiceId }), loadCashfree()]);
+        if (!r.success) { toast(r.error?.message || 'Could not start payment', 'err'); return; }
+        const o = r.data;
+        const cashfree = Cashfree({ mode: o.mode });
+        // Opens Cashfree's checkout in a popup; resolves when it is closed or finished.
+        const result = await cashfree.checkout({ paymentSessionId: o.payment_session_id, redirectTarget: '_modal' });
+        if (result?.error && !result?.paymentDetails) { /* closed or failed — verify below to find out which */ }
+        const v = await api('POST', '/payments/verify', { order_id: o.order_id });
+        if (v.success) { showPaymentSuccess(v.data); await loadData(); renderPage(); }
+        else if (v.error?.code === 'NOT_PAID') toast(v.error.message || 'Payment was not completed', 'err');
+        else toast(v.error?.message || 'Could not confirm the payment', 'err');
+      } catch (e) { toast(e.message || 'Could not start payment', 'err'); }
+      finally { _payBusy = false; }
+    }
+    function showPaymentSuccess(d) {
+      openModal(`
+        <div class="pay-body pay-done">
+          <div class="pay-check">&#10003;</div>
+          <h3>Payment successful</h3>
+          <div class="pay-amount" style="margin:6px 0 14px">${fmtRs(d.amount)}</div>
+          <div class="pay-receipt">
+            <div><span>Cashfree payment ID</span><strong>${esc(d.transaction_id)}</strong></div>
+            <div><span>Invoice</span><strong>INV-${String(d.invoice_id).padStart(3, '0')}</strong></div>
+            <div><span>Paid with</span><strong>${esc(d.instrument)}</strong></div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="closeModal()">Done</button>
+        </div>`, false, 'pay-modal');
+    }
 
     function printInvoice(id, patient, date, amount, status, method) {
       openInvoiceReceipt(id, patient, date, amount, status, method);
