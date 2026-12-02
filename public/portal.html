@@ -3587,6 +3587,38 @@
     }
 
     // ═══════════════════════════════════════════════════════════
+    //  AUTO REFRESH  (picks up website bookings without a manual reload)
+    // ═══════════════════════════════════════════════════════════
+    const AUTO_REFRESH_MS = 15000;
+    let _autoBusy = false, _autoSig = '';
+    const _dataSig = () => JSON.stringify([STATE.appointments, STATE.patients, STATE.invoices, STATE.stats]);
+    async function autoRefresh() {
+      if (_autoBusy || !STATE.user || document.hidden) return;
+      if (STATE.user.must_change_password || STATE.user.mustChangePassword) return;
+      if (document.getElementById('modal-ol')) return;                       // don't disturb an open dialog
+      const ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;       // don't disturb typing
+      _autoBusy = true;
+      try {
+        if (!_autoSig) _autoSig = _dataSig();
+        await loadData();
+        const sig = _dataSig();
+        if (sig !== _autoSig) {
+          _autoSig = sig;
+          if (document.getElementById('modal-ol')) return;
+          const y = window.scrollY, c = document.querySelector('.content'), ct = c ? c.scrollTop : 0;
+          renderPage();
+          window.scrollTo(0, y);
+          const c2 = document.querySelector('.content'); if (c2) c2.scrollTop = ct;
+        }
+      } catch (e) { /* ignore transient network errors */ }
+      finally { _autoBusy = false; }
+    }
+    setInterval(autoRefresh, AUTO_REFRESH_MS);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) autoRefresh(); });
+    window.addEventListener('focus', autoRefresh);
+
+    // ═══════════════════════════════════════════════════════════
     //  BOOT
     // ═══════════════════════════════════════════════════════════
     (async () => {
